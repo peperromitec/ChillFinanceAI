@@ -1,0 +1,3 @@
+paddlepadlle
+paddleocr
+pymupdf
