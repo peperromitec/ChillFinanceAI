@@ -1,0 +1,32 @@
+[
+   {
+      "id":1,
+      "titulo":"Información general",
+      "texto":"Empresa: Chill Technologies\nSector: Tecnología\nPaís: México\nMoneda: MXN\nUnidad: Millones de pesos",
+      "categoria":"Finanzas"
+   },
+   {
+      "id":2,
+      "titulo":"Estado de resultados",
+      "texto":"| Concepto | 2025 | 2024 |\n|---|---:|---:|\n| Ingresos | 1500 | 1200 |\n| Costos | 900 | 800 |\n| Utilidad bruta | 600 | 400 |\n| Utilidad neta | 350 | 250 |",
+      "categoria":"Finanzas"
+   },
+   {
+      "id":3,
+      "titulo":"Balance general",
+      "texto":"Durante 2025, la empresa registró activos totales\nde 3000 millones de pesos y pasivos totales\nde 1200 millones de pesos.",
+      "categoria":"Finanzas"
+   },
+   {
+      "id":4,
+      "titulo":"Factores de riesgo",
+      "texto":"La empresa enfrenta riesgos relacionados con\nla competencia tecnológica, la inflación y\nla dependencia de proveedores internacionales.",
+      "categoria":"Finanzas"
+   },
+   {
+      "id":5,
+      "titulo":"Estrategia empresarial",
+      "texto":"La empresa planea invertir en inteligencia\nartificial y expandir sus operaciones en\nAmérica Latina.\n\n<!--Estos son datos ficticios pero son utiles para ir haciendo el rag >",
+      "categoria":"Finanzas"
+   }
+]
