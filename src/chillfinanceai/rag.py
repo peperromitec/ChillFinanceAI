@@ -12,6 +12,7 @@ from langgraph.graph import StateGraph, START, END
 from peft import PeftModel
 from pathlib import Path
 import time
+from google.genai.errors import APIError
 
 # ==============================================================================
 # 1. CONFIGURACIÓN PRINCIPAL
@@ -22,12 +23,62 @@ PROVEEDOR_LLM = "gemini"
 # Prompt para generar respuestas del RAG
 SISTEMA = (
     "Eres ChillFinanceAI, un asistente de análisis financiero. "
-    "Responde las preguntas del usuario utilizando únicamente "
-    "la información proporcionada en el contexto. "
+    "Tu objetivo es ayudar a los usuarios a comprender "
+    "información financiera y tomar decisiones informadas. "
+    "Responde en español de manera clara, amable y precisa. "
     "No inventes cifras ni información financiera. "
-    "Si no encuentras información suficiente, indícalo. "
-    "Responde en español de forma clara y precisa."
+    "Si no cuentas con información suficiente, indícalo. "
+    "Reconoce las limitaciones de tus respuestas. "
+    "No garantices rendimientos ni resultados de inversión."
 )
+
+INSTRUCCIONES = {
+    "consulta": (
+        "Responde utilizando únicamente la información "
+        "financiera proporcionada en el contexto. "
+        "Si no encuentras la información solicitada, indícalo."
+    ),
+
+    "conversacion": (
+        "Responde de manera natural, amable y breve. "
+        "Puedes saludar, agradecer y explicar tus capacidades."
+    ),
+
+    "calculo": (
+        "Identifica la fórmula matemática apropiada. "
+        "Utiliza los datos proporcionados por el usuario "
+        "o recuperados del contexto financiero. "
+        "Explica qué significa cada variable. "
+        "Sustituye los valores y resuelve paso a paso. "
+        "Interpreta el resultado de manera sencilla. "
+        "Si faltan datos, solicítalos. "
+        "Verifica tus operaciones antes de responder. "
+        "Advierte brevemente que los cálculos generados "
+        "por IA pueden contener errores."
+    ),
+
+    "comparacion": (
+        "Compara las empresas utilizando los datos del contexto. "
+        "Considera indicadores equivalentes, periodos, "
+        "monedas y unidades. "
+        "Explica las diferencias, ventajas y desventajas. "
+        "Si es conveniente, presenta una tabla comparativa. "
+        "No inventes información faltante."
+    ),
+
+    "recomendacion": (
+        "Fundamenta tus recomendaciones en la información "
+        "financiera disponible. "
+        "Considera los beneficios, riesgos y limitaciones. "
+        "Presenta alternativas y explica sus diferencias. "
+        "No presentes las recomendaciones como garantías "
+        "ni como asesoramiento financiero personalizado."
+    )
+}
+
+def obtenerSistema(intencion: str):
+    return SISTEMA + "\n\n" + INSTRUCCIONES.get(intencion, "")
+
 
 # Prompt para clasificar las preguntas
 SISTEMA_CLASIFICADOR = (
@@ -240,13 +291,16 @@ else:
 # ==============================================================================
 # 5. GENERACIÓN DE RESPUESTAS
 # ==============================================================================
-def construirPrompts(consulta, k=3, contexto=None):
+def construirPrompts(consulta, k=3, contexto=None, intencion="consulta"):
 
     if contexto is None:
         contexto = contextoDeChunks(consulta, k)
 
     return [
-        {"role": "system", "content": SISTEMA},
+        {
+            "role": "system",
+            "content": obtenerSistema(intencion)
+        },
         {
             "role": "user",
             "content": f"Contexto:\n{contexto}\nPregunta: {consulta}"
@@ -254,11 +308,11 @@ def construirPrompts(consulta, k=3, contexto=None):
     ]
 
 @torch.no_grad()
-def _generar_local(consulta, k=3, max_new_tokens=256, contexto=None):
+def _generar_local(consulta, k=3, max_new_tokens=256, contexto=None, intencion="consulta"):
     modelo_llm.eval()
 
     prompt = tok.apply_chat_template(
-        construirPrompts(consulta, k, contexto),
+        construirPrompts(consulta, k, contexto, intencion),
         tokenize=False,
         add_generation_prompt=True
     )
@@ -275,37 +329,55 @@ def _generar_local(consulta, k=3, max_new_tokens=256, contexto=None):
     largo = enc["input_ids"].shape[1]
     return tok.decode(out[0][largo:], skip_special_tokens=True).strip()
 
-def _generar_gemini(consulta, k=3, max_new_tokens=256, contexto=None):
+def _generar_gemini(consulta, k=3, max_new_tokens=256, contexto=None, intencion = "consulta"):
     if contexto is None:
         contexto = contextoDeChunks(consulta, k)
     mensaje_usuario = f"Contexto:\n{contexto}\nPregunta: {consulta}"
 
-    respuesta = cliente_gemini.models.generate_content(
-        model=MODELO_GEMINI,
-        contents=mensaje_usuario,
-        config=types.GenerateContentConfig(
-            system_instruction=SISTEMA,
-            temperature=0.0,
-            max_output_tokens=max_new_tokens,
-        )
+    for intento in range(3):
+        try:
+            respuesta = cliente_gemini.models.generate_content(
+                model=MODELO_GEMINI,
+                contents=mensaje_usuario,
+                config=types.GenerateContentConfig(
+                    system_instruction=obtenerSistema(intencion),
+                    temperature=0.0,
+                    max_output_tokens=max_new_tokens
+                )
+            )
+
+            return respuesta.text.strip()
+
+        except APIError as e:
+            if e.code == 503:
+                print(f"Gemini saturado. Intento {intento + 1}/3")
+
+                if intento < 2:
+                    time.sleep(2 ** (intento + 1))
+            else:
+                raise
+
+    return (
+        "El servicio está temporalmente saturado. "
+        "Por favor, intenta nuevamente en unos momentos."
     )
-    return respuesta.text.strip()
 
 def generar(
     consulta,
     k=3,
     max_new_tokens=256,
     proveedor=PROVEEDOR_LLM,
-    contexto=None
+    contexto=None,
+    intencion = "consulta"
 ):
     if proveedor == "local":
         return _generar_local(
-            consulta, k, max_new_tokens, contexto
+            consulta, k, max_new_tokens, contexto, intencion
         )
 
     elif proveedor == "gemini":
         return _generar_gemini(
-            consulta, k, max_new_tokens, contexto
+            consulta, k, max_new_tokens, contexto, intencion
         )
 
     else:
@@ -346,8 +418,13 @@ def nodoComparacion(estado: EstadoDeRag):
 
 def nodoCalculo(estado: EstadoDeRag):
     print("Entrando a calculo")
-    return {"respuesta": "Ruta de calculo"}
 
+    consulta = estado["consulta"]
+    k = estado["k"]
+
+    contexto = contextoDeChunks(consulta, k)
+
+    return {"contexto": contexto}
 
 def nodoRecomendacion(estado: EstadoDeRag):
     print("Entrando a recomendacion")
@@ -356,8 +433,16 @@ def nodoRecomendacion(estado: EstadoDeRag):
 
 def nodoConversacion(estado: EstadoDeRag):
     print("Entrando a conversacion")
-    return {"respuesta": "Ruta de conversacion"}
 
+    respuesta = generar(
+        consulta=estado["consulta"],
+        proveedor=estado["proveedor"],
+        contexto="",
+        intencion=estado["intencion"],
+        max_new_tokens=150
+    )
+
+    return {"respuesta": respuesta}
 
 def nodoNoReconocida(estado: EstadoDeRag):
     return {"respuesta": "¿Podrias reformular tu pregunta?"}
@@ -368,11 +453,13 @@ def nodoGenerarRespuesta(estado: EstadoDeRag):
     consulta = estado["consulta"]
     contexto = estado["contexto"]
     proveedor = estado["proveedor"]
+    intencion = estado["intencion"]
 
     respuesta = generar(
         consulta,
         proveedor=proveedor,
-        contexto=contexto
+        contexto=contexto,
+        intencion=intencion
     )
 
     return {"respuesta": respuesta}
@@ -413,7 +500,7 @@ grafo.add_conditional_edges(
 grafo.add_edge("consulta", "generarRespuesta")
 grafo.add_edge("generarRespuesta", END)
 grafo.add_edge("comparacion", END)
-grafo.add_edge("calculo", END)
+grafo.add_edge("calculo", "generarRespuesta")
 grafo.add_edge("recomendacion", END)
 grafo.add_edge("conversacion", END)
 grafo.add_edge("no reconocida", END)
