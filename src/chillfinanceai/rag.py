@@ -7,12 +7,19 @@ from sentence_transformers import SentenceTransformer
 from transformers import AutoTokenizer, AutoModelForCausalLM
 from google import genai
 from google.genai import types
+from typing import TypedDict
+from langgraph.graph import StateGraph, START, END
+from peft import PeftModel
+from pathlib import Path
+import time
 
 # ==============================================================================
-# 1. CONFIGURACIÓN PRINCIPAL (Alterna aquí entre "gemini" y "local")
+# 1. CONFIGURACIÓN PRINCIPAL
 # ==============================================================================
-PROVEEDOR_LLM = "gemini"  # Opciones: "gemini" | "local"
 
+PROVEEDOR_LLM = "gemini"
+
+# Prompt para generar respuestas del RAG
 SISTEMA = (
     "Eres ChillFinanceAI, un asistente de análisis financiero. "
     "Responde las preguntas del usuario utilizando únicamente "
@@ -22,9 +29,107 @@ SISTEMA = (
     "Responde en español de forma clara y precisa."
 )
 
+# Prompt para clasificar las preguntas
+SISTEMA_CLASIFICADOR = (
+    "Eres el clasificador de intenciones financieras de ChillFinanceAI. "
+    "Clasifica el mensaje del usuario en exactamente una de estas categorias: "
+    "consulta, comparacion, calculo, recomendacion, conversacion. "
+    "Consulta: obtener informacion financiera o empresarial. "
+    "Comparacion: contrastar dos o mas empresas. "
+    "Calculo: realizar operaciones matematicas o calcular indicadores financieros. "
+    "Recomendacion: solicitar consejos o estrategias de inversion. "
+    "Conversacion: saludos, agradecimientos o interacciones generales. "
+    "Responde unicamente con la categoria, sin explicaciones."
+)
+
+CATEGORIAS = [
+    "consulta",
+    "comparacion",
+    "calculo",
+    "recomendacion",
+    "conversacion"
+]
+# ==============================================================================
+# CLASIFICADOR DE INTENCIONES ENTRENADO CON LORA
+# ==============================================================================
+
+RUTA_PROYECTO = Path(__file__).resolve().parents[2]
+
+RUTA_CLASIFICADOR = (
+    RUTA_PROYECTO / "modelo" / "clasificador_financiero_lora"
+)
+
+MODELO_CLASIFICADOR = "Qwen/Qwen2.5-0.5B-Instruct"
+
+tok_clasificador = AutoTokenizer.from_pretrained(
+    RUTA_CLASIFICADOR
+)
+
+modelo_base_clasificador = AutoModelForCausalLM.from_pretrained(
+    MODELO_CLASIFICADOR,
+    torch_dtype=torch.float32
+)
+
+clasificador = PeftModel.from_pretrained(
+    modelo_base_clasificador,
+    RUTA_CLASIFICADOR
+)
+
+clasificador.eval()
+
+print("Clasificador LoRA cargado correctamente")
+
+@torch.no_grad()
+def clasificacionDeConsultas(consulta: str):
+
+    mensajes = [
+        {"role": "system", "content": SISTEMA_CLASIFICADOR},
+        {"role": "user", "content": consulta}
+    ]
+
+    prompt = tok_clasificador.apply_chat_template(
+        mensajes,
+        tokenize=False,
+        add_generation_prompt=True
+    )
+
+    enc = tok_clasificador(
+        prompt,
+        return_tensors="pt"
+    ).to(clasificador.device)
+
+    out = clasificador.generate(
+        **enc,
+        max_new_tokens=12,
+        do_sample=False,
+        pad_token_id=tok_clasificador.pad_token_id
+    )
+
+    largo = enc["input_ids"].shape[1]
+
+    respuesta = tok_clasificador.decode(
+        out[0][largo:],
+        skip_special_tokens=True
+    ).strip().lower()
+
+    respuesta = (
+        respuesta.replace("á", "a")
+                 .replace("é", "e")
+                 .replace("í", "i")
+                 .replace("ó", "o")
+                 .replace("ú", "u")
+    )
+
+    if respuesta in CATEGORIAS:
+        return respuesta
+
+    return "no reconocida"
+
 # ==============================================================================
 # 2. CARGA DE EMBEDDINGS Y CHUNKS (RAG)
 # ==============================================================================
+
+
 modelo = SentenceTransformer(
     "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
 )
@@ -126,7 +231,7 @@ if PROVEEDOR_LLM == "local":
 elif PROVEEDOR_LLM == "gemini":
     # Lee GEMINI_API_KEY desde el entorno (inyectada por uv --env-file .env o $env:)
     cliente_gemini = genai.Client()
-    MODELO_GEMINI = "gemini-2.5-flash"
+    MODELO_GEMINI = "gemini-3.5-flash-lite"
     print(f"Cliente API configurado con: {MODELO_GEMINI}")
 
 else:
@@ -135,8 +240,11 @@ else:
 # ==============================================================================
 # 5. GENERACIÓN DE RESPUESTAS
 # ==============================================================================
-def construirPrompts(consulta, k=3):
-    contexto = contextoDeChunks(consulta, k)
+def construirPrompts(consulta, k=3, contexto=None):
+
+    if contexto is None:
+        contexto = contextoDeChunks(consulta, k)
+
     return [
         {"role": "system", "content": SISTEMA},
         {
@@ -146,11 +254,11 @@ def construirPrompts(consulta, k=3):
     ]
 
 @torch.no_grad()
-def _generar_local(consulta, k=3, max_new_tokens=256):
+def _generar_local(consulta, k=3, max_new_tokens=256, contexto=None):
     modelo_llm.eval()
 
     prompt = tok.apply_chat_template(
-        construirPrompts(consulta, k),
+        construirPrompts(consulta, k, contexto),
         tokenize=False,
         add_generation_prompt=True
     )
@@ -167,8 +275,9 @@ def _generar_local(consulta, k=3, max_new_tokens=256):
     largo = enc["input_ids"].shape[1]
     return tok.decode(out[0][largo:], skip_special_tokens=True).strip()
 
-def _generar_gemini(consulta, k=3, max_new_tokens=256):
-    contexto = contextoDeChunks(consulta, k)
+def _generar_gemini(consulta, k=3, max_new_tokens=256, contexto=None):
+    if contexto is None:
+        contexto = contextoDeChunks(consulta, k)
     mensaje_usuario = f"Contexto:\n{contexto}\nPregunta: {consulta}"
 
     respuesta = cliente_gemini.models.generate_content(
@@ -182,21 +291,154 @@ def _generar_gemini(consulta, k=3, max_new_tokens=256):
     )
     return respuesta.text.strip()
 
-def generar(consulta, k=3, max_new_tokens=256, proveedor=PROVEEDOR_LLM):
+def generar(
+    consulta,
+    k=3,
+    max_new_tokens=256,
+    proveedor=PROVEEDOR_LLM,
+    contexto=None
+):
     if proveedor == "local":
-        return _generar_local(consulta, k, max_new_tokens)
+        return _generar_local(
+            consulta, k, max_new_tokens, contexto
+        )
+
     elif proveedor == "gemini":
-        return _generar_gemini(consulta, k, max_new_tokens)
+        return _generar_gemini(
+            consulta, k, max_new_tokens, contexto
+        )
+
     else:
         raise ValueError(f"Proveedor no soportado: {proveedor}")
+    
+
+class EstadoDeRag (TypedDict, total = False):
+    consulta:str
+    proveedor:str
+    k: int
+    intencion:str
+    contexto:str
+    respuesta:str
+
+def nodoClasificar(estado: EstadoDeRag):
+    consulta = estado["consulta"]
+
+    intencion = clasificacionDeConsultas(consulta)
+
+    print("Intencion detectada:", intencion)
+
+    return {"intencion": intencion}
+
+def nodoConsulta(estado: EstadoDeRag):
+    print("Entrando a consulta")
+
+    consulta = estado["consulta"]
+    k = estado["k"]
+
+    contexto = contextoDeChunks(consulta, k)
+
+    return {"contexto": contexto}
+
+def nodoComparacion(estado: EstadoDeRag):
+    print("Entrando a comparacion")
+    return {"respuesta": "Ruta de comparacion"}
+
+
+def nodoCalculo(estado: EstadoDeRag):
+    print("Entrando a calculo")
+    return {"respuesta": "Ruta de calculo"}
+
+
+def nodoRecomendacion(estado: EstadoDeRag):
+    print("Entrando a recomendacion")
+    return {"respuesta": "Ruta de recomendacion"}
+
+
+def nodoConversacion(estado: EstadoDeRag):
+    print("Entrando a conversacion")
+    return {"respuesta": "Ruta de conversacion"}
+
+
+def nodoNoReconocida(estado: EstadoDeRag):
+    return {"respuesta": "¿Podrias reformular tu pregunta?"}
+
+def nodoGenerarRespuesta(estado: EstadoDeRag):
+    print("Generando respuesta")
+
+    consulta = estado["consulta"]
+    contexto = estado["contexto"]
+    proveedor = estado["proveedor"]
+
+    respuesta = generar(
+        consulta,
+        proveedor=proveedor,
+        contexto=contexto
+    )
+
+    return {"respuesta": respuesta}
+
+def decidirRuta(estado: EstadoDeRag):
+    return estado["intencion"]
+
+grafo = StateGraph(EstadoDeRag)
+
+# Agregar nodos
+grafo.add_node("clasificar", nodoClasificar)
+grafo.add_node("consulta", nodoConsulta)
+grafo.add_node("comparacion", nodoComparacion)
+grafo.add_node("calculo", nodoCalculo)
+grafo.add_node("recomendacion", nodoRecomendacion)
+grafo.add_node("conversacion", nodoConversacion)
+grafo.add_node("no reconocida", nodoNoReconocida)
+grafo.add_node("generarRespuesta", nodoGenerarRespuesta)
+
+# Inicio
+grafo.add_edge(START, "clasificar")
+
+# Decidir que camino tomar
+grafo.add_conditional_edges(
+    "clasificar",
+    decidirRuta,
+    {
+        "consulta": "consulta",
+        "comparacion": "comparacion",
+        "calculo": "calculo",
+        "recomendacion": "recomendacion",
+        "conversacion": "conversacion",
+        "no reconocida": "no reconocida"
+    }
+)
+
+# Final de cada ruta
+grafo.add_edge("consulta", "generarRespuesta")
+grafo.add_edge("generarRespuesta", END)
+grafo.add_edge("comparacion", END)
+grafo.add_edge("calculo", END)
+grafo.add_edge("recomendacion", END)
+grafo.add_edge("conversacion", END)
+grafo.add_edge("no reconocida", END)
+
+grafoCompilado = grafo.compile()
+
 
 # ==============================================================================
 # 6. EJECUCIÓN
 # ==============================================================================
 if __name__ == "__main__":
-    consulta = "Qué año es?"  # pon la pregunta aquí :)
 
-    respuesta = generar(consulta)
+    while True:
+        consulta = input("\nPregunta: ")
 
-    print(f"\n[{PROVEEDOR_LLM.upper()}] Pregunta:", consulta)
-    print("\nRespuesta:", respuesta)
+        if consulta.lower() == "salir":
+            break
+
+        resultado = grafoCompilado.invoke({
+            "consulta": consulta,
+            "proveedor": PROVEEDOR_LLM,
+            "k": 3
+        })
+
+        print("\nIntencion:", resultado["intencion"])
+        print("\nRespuesta:", resultado["respuesta"])
+
+        print("Estado final:", resultado)

@@ -49,11 +49,13 @@ if prompt := st.chat_input("Haz una consulta financiera..."):
     with st.chat_message("assistant"):
         with st.spinner("Analizando documentos..."):
             try:
-                respuesta = rag.generar(
-                    consulta=prompt,
-                    k=k_chunks,
-                    proveedor=proveedor
-                )
+                resultado = rag.grafoCompilado.invoke({
+                "consulta": prompt,
+                "k": k_chunks,
+                "proveedor": proveedor
+            })
+
+                respuesta = resultado["respuesta"]
             except Exception as e:
                 respuesta = f"❌ Error al generar respuesta: {e}"
         
