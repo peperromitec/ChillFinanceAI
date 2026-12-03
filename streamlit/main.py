@@ -13,6 +13,12 @@ analisis = st.Page(
     icon="📈"
 )
 
-pg = st.navigation([dashboard, analisis])
+cetes = st.Page(
+    "page3.py",
+    title="Cetes Calculation",
+    icon="📈"
+)
+
+pg = st.navigation([dashboard, analisis, cetes])
 
 pg.run()
