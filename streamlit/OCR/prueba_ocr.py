@@ -22,14 +22,14 @@ img_path = BASE_DIR / "pagina_2.png"
 
 print("1. Convirtiendo PDF a imagen...", flush=True)
 doc = pymupdf.open(pdf_path)
-pix = doc[0].get_pixmap(dpi=150)
+pix = doc[0].get_pixmap(dpi=250, colorspace=pymupdf.csGRAY)
 pix.save(img_path)
 doc.close()
 
-print("2. Inicializando TableRecognitionPipelineV2 (ligero para CPU)...", flush=True)
+print("2. Inicializando TableRecognitionPipelineV2...", flush=True)
 pipeline = TableRecognitionPipelineV2(
-    text_detection_model_name="PP-OCRv5_mobile_det",
-    text_recognition_model_name="PP-OCRv5_mobile_rec",
+    text_detection_model_name="PP-OCRv5_server_det",
+    text_recognition_model_name="PP-OCRv5_server_rec",
     use_doc_orientation_classify=False,
     use_doc_unwarping=False,
     enable_mkldnn=False,
