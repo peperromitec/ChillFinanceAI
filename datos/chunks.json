@@ -1,30 +1,112 @@
 [
    {
       "id":1,
+      "empresa":"CasitaInc",
+      "titulo":"Información general",
+      "texto":"Empresa: CasitaInc\nSector: Tecnología\nIndustria: Automatización residencial\nPaís: México\nMoneda: MXN\nUnidad: Millones de pesos\nFuente: Datos ficticios para pruebas de ChillFinanceAI.",
+      "categoria":"Finanzas"
+   },
+   {
+      "id":2,
+      "empresa":"CasitaInc",
+      "titulo":"Perfil de la empresa",
+      "texto":"CasitaInc es una empresa mexicana dedicada al desarrollo\nde dispositivos inteligentes para hogares, sistemas de\nseguridad y soluciones de automatización residencial.\n\nSus principales ingresos provienen de la venta de\ndispositivos electrónicos y suscripciones a servicios\ndigitales.",
+      "categoria":"Finanzas"
+   },
+   {
+      "id":3,
+      "empresa":"CasitaInc",
+      "titulo":"Estado de resultados",
+      "texto":"| Concepto | 2025 | 2024 | 2023 |\n|---|---:|---:|---:|\n| Ingresos | 2000 | 1700 | 1400 |\n| Costos | 1300 | 1100 | 950 |\n| Utilidad bruta | 700 | 600 | 450 |\n| Gastos operativos | 300 | 270 | 230 |\n| Utilidad operativa | 400 | 330 | 220 |\n| Utilidad neta | 280 | 230 | 150 |",
+      "categoria":"Finanzas"
+   },
+   {
+      "id":4,
+      "empresa":"CasitaInc",
+      "titulo":"Balance general",
+      "texto":"| Concepto | 2025 | 2024 | 2023 |\n|---|---:|---:|---:|\n| Activos circulantes | 900 | 800 | 650 |\n| Activos no circulantes | 1600 | 1400 | 1250 |\n| Activos totales | 2500 | 2200 | 1900 |\n| Pasivos circulantes | 450 | 400 | 350 |\n| Pasivos no circulantes | 850 | 800 | 750 |\n| Pasivos totales | 1300 | 1200 | 1100 |\n| Capital contable | 1200 | 1000 | 800 |",
+      "categoria":"Finanzas"
+   },
+   {
+      "id":5,
+      "empresa":"CasitaInc",
+      "titulo":"Estado de flujo de efectivo",
+      "texto":"| Concepto | 2025 | 2024 | 2023 |\n|---|---:|---:|---:|\n| Flujo operativo | 420 | 350 | 280 |\n| Flujo de inversión | -250 | -200 | -180 |\n| Flujo de financiamiento | -80 | -70 | -50 |\n| Flujo neto de efectivo | 90 | 80 | 50 |\n| Efectivo inicial | 280 | 200 | 150 |\n| Efectivo final | 370 | 280 | 200 |",
+      "categoria":"Finanzas"
+   },
+   {
+      "id":6,
+      "empresa":"CasitaInc",
+      "titulo":"Precios históricos de acciones",
+      "texto":"Precios de cierre anual expresados en pesos mexicanos.\n\n| Año | Precio por acción |\n|---|---:|\n| 2023 | 35 |\n| 2024 | 42 |\n| 2025 | 48 |",
+      "categoria":"Finanzas"
+   },
+   {
+      "id":7,
+      "empresa":"CasitaInc",
+      "titulo":"Historial de dividendos",
+      "texto":"Dividendos anuales expresados en pesos mexicanos por acción.\n\n| Año | Dividendo por acción |\n|---|---:|\n| 2023 | 1.00 |\n| 2024 | 1.20 |\n| 2025 | 1.50 |",
+      "categoria":"Finanzas"
+   },
+   {
+      "id":8,
+      "empresa":"CasitaInc",
+      "titulo":"Factores de riesgo",
+      "texto":"CasitaInc enfrenta riesgos relacionados con:\n\n- Incremento en los costos de componentes electrónicos.\n- Dependencia de proveedores internacionales.\n- Competencia en el mercado de hogares inteligentes.\n- Vulnerabilidades de ciberseguridad.\n- Fluctuaciones del tipo de cambio.\n- Disminución de la demanda de productos tecnológicos.\n- Endeudamiento y aumento de las tasas de interés.",
+      "categoria":"Finanzas"
+   },
+   {
+      "id":9,
+      "empresa":"CasitaInc",
+      "titulo":"Informes trimestrales",
+      "texto":"Resultados correspondientes al ejercicio 2025.\n\n| Trimestre | Ingresos | Utilidad neta |\n|---|---:|---:|\n| Q1 | 450 | 55 |\n| Q2 | 480 | 65 |\n| Q3 | 510 | 70 |\n| Q4 | 560 | 90 |",
+      "categoria":"Finanzas"
+   },
+   {
+      "id":10,
+      "empresa":"CasitaInc",
+      "titulo":"Estrategia de crecimiento",
+      "texto":"La empresa busca expandir sus operaciones mediante\nel desarrollo de nuevos dispositivos inteligentes,\nla incorporación de inteligencia artificial en sus\nproductos y la expansión hacia mercados internacionales.\n\nTambién pretende aumentar sus ingresos recurrentes\nmediante servicios de suscripción.",
+      "categoria":"Finanzas"
+   },
+   {
+      "id":11,
+      "empresa":"CasitaInc",
+      "titulo":"Perspectivas financieras",
+      "texto":"CasitaInc presenta un crecimiento sostenido de ingresos\ny utilidades entre 2023 y 2025. Sin embargo, mantiene\nun nivel considerable de pasivos y enfrenta riesgos\nasociados a la competencia tecnológica.",
+      "categoria":"Finanzas"
+   },
+   {
+      "id":12,
+      "empresa":"ChillFinances",
       "titulo":"Información general",
       "texto":"Empresa: Chill Technologies\nSector: Tecnología\nPaís: México\nMoneda: MXN\nUnidad: Millones de pesos",
       "categoria":"Finanzas"
    },
    {
-      "id":2,
+      "id":13,
+      "empresa":"ChillFinances",
       "titulo":"Estado de resultados",
       "texto":"| Concepto | 2025 | 2024 |\n|---|---:|---:|\n| Ingresos | 1500 | 1200 |\n| Costos | 900 | 800 |\n| Utilidad bruta | 600 | 400 |\n| Utilidad neta | 350 | 250 |",
       "categoria":"Finanzas"
    },
    {
-      "id":3,
+      "id":14,
+      "empresa":"ChillFinances",
       "titulo":"Balance general",
       "texto":"Durante 2025, la empresa registró activos totales\nde 3000 millones de pesos y pasivos totales\nde 1200 millones de pesos.",
       "categoria":"Finanzas"
    },
    {
-      "id":4,
+      "id":15,
+      "empresa":"ChillFinances",
       "titulo":"Factores de riesgo",
       "texto":"La empresa enfrenta riesgos relacionados con\nla competencia tecnológica, la inflación y\nla dependencia de proveedores internacionales.",
       "categoria":"Finanzas"
    },
    {
-      "id":5,
+      "id":16,
+      "empresa":"ChillFinances",
       "titulo":"Estrategia empresarial",
       "texto":"La empresa planea invertir en inteligencia\nartificial y expandir sus operaciones en\nAmérica Latina.\n\n<!--Estos son datos ficticios pero son utiles para ir haciendo el rag >",
       "categoria":"Finanzas"

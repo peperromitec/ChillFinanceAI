@@ -115,24 +115,29 @@ if os.path.exists("datos/embeddings.npy") and os.path.exists("datos/chunks.json"
     print("Se cargaron chunks y embeddings anteriores")
 
 else:
-    with open("datos/prueba.md", "r", encoding="utf-8") as archivo:
-        datos = archivo.read()
-        print(datos)
-
-    partes = datos.split("##")
     chunks = []
 
-    for parte in partes[1:]:
-        titulo, texto = parte.split("\n", 1)
-        chunks.append(
-            {
+    carpeta = Path("datos/empresas")
+
+    for archivo in carpeta.glob("*.md"):
+
+        empresa = archivo.stem
+
+        with open(archivo, "r", encoding="utf-8") as documento:
+            datos = documento.read()
+
+        partes = datos.split("##")
+
+        for parte in partes[1:]:
+            titulo, texto = parte.split("\n", 1)
+
+            chunks.append({
                 "id": len(chunks) + 1,
+                "empresa": empresa,
                 "titulo": titulo.strip(),
                 "texto": texto.strip(),
                 "categoria": "Finanzas"
-            }
-        )
-
+            })
     df = pd.DataFrame(chunks)
     textos = (df["titulo"] + ". " + df["texto"]).tolist()
 
@@ -153,15 +158,30 @@ def similitud_coseno(a, b):
     norma_b = np.sqrt(np.sum(b ** 2))
     return float(producto_punto / (norma_a * norma_b))
 
-def buscar(consulta, k=3):
-    v_consulta = modelo.encode([consulta], normalize_embeddings=True)[0]
-    scores = emb @ v_consulta  # coseno contra todo el corpus, de golpe
-    top = np.argsort(-scores)[:k]  # ordena de mayor a menor
+def buscar(consulta, k=3, empresa=None):
+
+    v_consulta = modelo.encode(
+        [consulta], normalize_embeddings=True
+    )[0]
+
+    scores = emb @ v_consulta
+
+    if empresa is not None:
+
+        indices = np.where(
+            df["empresa"].str.lower() == empresa.lower()
+        )[0]
+
+        top = indices[np.argsort(-scores[indices])[:k]]
+
+    else:
+        top = np.argsort(-scores)[:k]
 
     return pd.DataFrame({
         "rank": range(1, len(top) + 1),
         "score": np.round(scores[top], 4),
         "id": df["id"].iloc[top].values,
+        "empresa": df["empresa"].iloc[top].values,
         "titulo": df["titulo"].iloc[top].values,
         "categoria": df["categoria"].iloc[top].values,
         "texto": df["texto"].iloc[top].values
@@ -173,12 +193,29 @@ def reportar(consulta, k=3):
     print("═" * 78)
     print(buscar(consulta, k).to_string(index=False))
 
-def contextoDeChunks(consulta, k=3):
-    resultado = buscar(consulta, k)
+def contextoDeChunks(consulta, k=3, empresa=None):
+
+    resultado = buscar(consulta, k, empresa)
+
     contexto = ""
 
     for _, fila in resultado.iterrows():
+
+        contexto += "Empresa: " + fila["empresa"] + "\n"
         contexto += fila["titulo"] + "\n"
-        contexto += fila["texto"] + "\n"
+        contexto += fila["texto"] + "\n\n"
 
     return contexto
+
+def detectarEmpresas(consulta):
+
+    empresas = df["empresa"].unique()
+
+    encontradas = []
+
+    for empresa in empresas:
+
+        if empresa.lower() in consulta.lower():
+            encontradas.append(empresa)
+
+    return encontradas
