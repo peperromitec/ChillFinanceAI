@@ -12,8 +12,8 @@ if str(ROOT_DIR) not in sys.path:
 
 @st.cache_resource
 def cargar_motor_rag():
-    import src.chillfinanceai.rag
-    return src.chillfinanceai.rag
+    import src.chillfinanceai.grafo
+    return src.chillfinanceai.grafo
 
 with st.spinner("Cargando base de conocimiento..."):
     rag = cargar_motor_rag()
