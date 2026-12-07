@@ -20,9 +20,12 @@ dependencies = [
     "paddlepaddle>=3.3.1",
     "paddlex[ocr]>=3.7.2",
     "pandas>=3.1.1",
+    "peft>=0.22.0",
     "pymupdf>=2.2",
     "sentence-transformers>=6.3.0",
     "streamlit>=1.67.0",
+    "streamlit-agraph>=0.0.45",
+    "streamlit-mermaid>=0.2.0",
     "tabulate>=0.10.0",
     "transformers>=5.24.1",
 ]

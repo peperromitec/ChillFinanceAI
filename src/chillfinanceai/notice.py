@@ -1,7 +1,7 @@
+# Este archivo nos sirve para descargar de hugging face un subconjunto de noticias financieras de aproximadamente 1 MB, para poder hacer pruebas sin descargar todo el dataset completo.
 import json
 from pathlib import Path
 from datasets import load_dataset
-import pandas as pd
 
 LIMITE_BYTES = 1 * 1024 * 1024  # 1 MB exacto (1,048,576 bytes)
 SALIDA = Path("datos/noticias_1mb.json")
@@ -47,4 +47,3 @@ with open(SALIDA, "w", encoding="utf-8") as f:
     json.dump(chunks, f, ensure_ascii=False, indent=2)
 
 print(f"Listo: {len(chunks)} noticias guardadas en '{SALIDA}' ({bytes_acumulados / 1024:.2f} KB).") 
-df = pd.read_json("datos/noticias_1mb.json")

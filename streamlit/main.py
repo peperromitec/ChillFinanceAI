@@ -16,9 +16,13 @@ analisis = st.Page(
 cetes = st.Page(
     "page3.py",
     title="Cetes Calculation",
-    icon="📈"
+    icon="💰"
 )
-
-pg = st.navigation([dashboard, analisis, cetes])
+metricas = st.Page(
+    "page4.py",
+    title="Metrics",
+    icon="📊"
+)
+pg = st.navigation([dashboard, analisis, cetes, metricas])
 
 pg.run()

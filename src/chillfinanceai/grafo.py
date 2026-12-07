@@ -1,12 +1,18 @@
 
-from typing import TypedDict
+from typing import TypedDict, Annotated
 from langgraph.graph import StateGraph, START, END
 from .rag import clasificacionDeConsultas, contextoDeChunks, detectarEmpresas
 from .generador import generar, PROVEEDOR_LLM
 
+from langchain_core.messages import AnyMessage
+from langgraph.graph.message import add_messages
+from langchain_core.messages import HumanMessage, AIMessage
+from langgraph.checkpoint.memory import MemorySaver
   
 #caminos que se desarollaron en langgraph 
 class EstadoDeRag (TypedDict, total = False):
+
+    messages: Annotated[list[AnyMessage], add_messages] # Memoria de mensajes del chat
     consulta:str
     proveedor:str
     k: int
@@ -15,13 +21,11 @@ class EstadoDeRag (TypedDict, total = False):
     respuesta:str
 
 def nodoClasificar(estado: EstadoDeRag):
-    consulta = estado["consulta"]
+  consulta = estado["consulta"]
+  intencion = clasificacionDeConsultas(consulta)
+  print("Intencion detectada:", intencion)
 
-    intencion = clasificacionDeConsultas(consulta)
-
-    print("Intencion detectada:", intencion)
-
-    return {"intencion": intencion}
+  return {"intencion": intencion, "respuesta": ""}
 
 def nodoConsulta(estado: EstadoDeRag):
     print("Entrando a consulta")
@@ -97,45 +101,74 @@ def nodoRecomendacion(estado: EstadoDeRag):
 def nodoConversacion(estado: EstadoDeRag):
     print("Entrando a conversacion")
 
+    # 1. Recuperar el historial
+    historial = estado.get("messages", [])
+
+    # 2. Convertir el historial a texto
+    historial_texto = "\n".join(
+        f"{'Usuario' if mensaje.type == 'human' else 'Asistente'}: {mensaje.content}"
+        for mensaje in historial[:-1]
+    )
+    print("HISTORIAL TEXTO:\n", repr(historial_texto))
+    # 3. Generar respuesta considerando el historial
     respuesta = generar(
         consulta=estado["consulta"],
         proveedor=estado["proveedor"],
         contexto="",
         intencion=estado["intencion"],
+        historial=historial_texto,
         max_new_tokens=150
     )
 
-    return {"respuesta": respuesta}
+    # 4. Guardar la respuesta en el historial
+    return {
+        "respuesta": respuesta,
+        "messages": [
+            AIMessage(content=respuesta)
+        ]
+    }
 
 def nodoNoReconocida(estado: EstadoDeRag):
     return {"respuesta": "¿Podrias reformular tu pregunta?"}
 
 def nodoGenerarRespuesta(estado: EstadoDeRag):
-    print("Generando respuesta")
+  print("Generando respuesta")
 
-    consulta = estado["consulta"]
-    contexto = estado["contexto"]
-    proveedor = estado["proveedor"]
-    intencion = estado["intencion"]
+  consulta = estado["consulta"]
+  contexto = estado["contexto"]
+  proveedor = estado["proveedor"]
+  intencion = estado["intencion"]
 
-    respuesta = generar(
-        consulta,
-        proveedor=proveedor,
-        contexto=contexto,
-        intencion=intencion
-    )
+  # 1. Recuperar historial y formatearlo
+  historial = estado.get("messages", [])
+  print("Cantidad de mensajes en estado:", len(historial))
 
-    return {"respuesta": respuesta}
+  historial_texto = "\n".join(
+      f"{'Usuario' if mensaje.type == 'human' else 'Asistente'}:"
+      f" {mensaje.content}"
+      for mensaje in historial[:-1]
+  )
+  print("HISTORIAL ENVIADO:\n", repr(historial_texto))
+
+  # 2. Pasarlo a generar()
+  respuesta = generar(
+      consulta=consulta,
+      proveedor=proveedor,
+      contexto=contexto,
+      intencion=intencion,
+      historial=historial_texto,  # <-- Asegúrate de que esta línea esté aquí
+  )
+
+  return {"respuesta": respuesta, "messages": [AIMessage(content=respuesta)]}
+
 
 def decidirRuta(estado: EstadoDeRag):
     return estado["intencion"]
 
 def decidirComparacion(estado: EstadoDeRag):
-
-    if "respuesta" in estado:
-        return "finalizar"
-
-    return "generarRespuesta"
+  if estado.get("respuesta"):  # Evalúa si tiene texto no vacío
+    return "finalizar"
+  return "generarRespuesta"
 grafo = StateGraph(EstadoDeRag)
 
 # Creacion de nodos
@@ -183,25 +216,41 @@ grafo.add_edge("recomendacion", "generarRespuesta")
 grafo.add_edge("conversacion", END)
 grafo.add_edge("no reconocida", END)
 
-grafoCompilado = grafo.compile()
+
+
+memoria = MemorySaver()
+grafoCompilado = grafo.compile(checkpointer=memoria)
+
+
+
 
 
 
 if __name__ == "__main__":
+  # Identificador único de la conversación
+  config = {"configurable": {"thread_id": "sesion_consola_1"}}
 
-    while True:
-        consulta = input("\nPregunta: ")
+  while True:
+    consulta = input("\nPregunta: ")
 
-        if consulta.lower() == "salir":
-            break
+    if consulta.lower() == "salir":
+      break
 
-        resultado = grafoCompilado.invoke({
+    resultado = grafoCompilado.invoke(
+        {
             "consulta": consulta,
             "proveedor": PROVEEDOR_LLM,
-            "k": 3
-        })
+            "k": 3,
+            "messages": [
+                HumanMessage(content=consulta)
+            ],  # Guarda la pregunta en memoria
+        },
+        config=config,  # Permite que MemorySaver recupere el historial
+    )
 
-        print("\nIntencion:", resultado["intencion"])
-        print("\nRespuesta:", resultado["respuesta"])
+    print("\nIntencion:", resultado["intencion"])
+    print("\nRespuesta:", resultado["respuesta"])
+    png_bytes = grafoCompilado.get_graph().draw_mermaid_png()
 
-        print("Estado final:", resultado)
+    with open("grafo.png", "wb") as f:
+        f.write(png_bytes)

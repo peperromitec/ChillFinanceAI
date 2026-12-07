@@ -7,11 +7,17 @@ import time
 from google.genai.errors import APIError
 from .rag import contextoDeChunks
 
+import os
+from dotenv import load_dotenv
+from google import genai
 
-PROVEEDOR_LLM = "gemini"
-#rgenerar respuestas ademas rag 
+load_dotenv()
+
+# Identificar el proveedor
+PROVEEDOR_LLM = os.getenv("PROVEEDOR_LLM", "gemini").lower()
+
 SISTEMA = (
-    "Eres ChillFinanceAI, un asistente de análisis financiero. "
+    f"Eres ChillFinanceAI, un asistente de análisis financiero. "
     "Tu objetivo es ayudar a los usuarios a comprender "
     "información financiera y tomar decisiones informadas. "
     "Responde en español de manera clara, amable y precisa. "
@@ -23,11 +29,10 @@ SISTEMA = (
 
 INSTRUCCIONES = {
     "consulta": (
-        "Responde utilizando únicamente la información "
-        "financiera proporcionada en el contexto. "
-        "Si no encuentras la información solicitada, indícalo."
+        "Responde utilizando la información financiera proporcionada en el "
+        "contexto y el historial de conversación con el usuario. "
+        "Si no encuentras la información solicitada en ninguno de los dos, indícalo."
     ),
-
     "conversacion": (
         "Responde de manera natural, amable y breve. "
         "Puedes saludar, agradecer y explicar tus capacidades."
@@ -65,9 +70,14 @@ INSTRUCCIONES = {
     )
 }
 
-def obtenerSistema(intencion: str):
-    return SISTEMA + "\n\n" + INSTRUCCIONES.get(intencion, "")
-
+def obtenerSistema(intencion: str, historial: str = ""):
+    return (
+        SISTEMA
+        + "\n\nHISTORIAL DE CONVERSACIÓN:\n"
+        + (historial if historial else "No hay historial previo.")
+        + "\n\n"
+        + INSTRUCCIONES.get(intencion, "")
+    )
 #cargar modelo seleccionado
 if PROVEEDOR_LLM == "local":
     MODELO_BASE = "Qwen/Qwen2.5-0.5B-Instruct"
@@ -94,76 +104,91 @@ else:
     raise ValueError(f"PROVEEDOR_LLM no válido: '{PROVEEDOR_LLM}'. Usa 'gemini' o 'local'.")
 
 #respuestas al usuario 
-def construirPrompts(consulta, k=3, contexto=None, intencion="consulta"):
+def construirPrompts(
+    consulta, k=3, contexto=None, intencion="consulta", historial=""
+):
 
-    if contexto is None:
-        contexto = contextoDeChunks(consulta, k)
+  if contexto is None:
+    contexto = contextoDeChunks(consulta, k)
 
-    return [
-        {
-            "role": "system",
-            "content": obtenerSistema(intencion)
-        },
-        {
-            "role": "user",
-            "content": f"Contexto:\n{contexto}\nPregunta: {consulta}"
-        }
-    ]
+  return [
+      {
+          "role": "system",
+          "content": obtenerSistema(
+              intencion, historial
+          ),  # <-- Pasa historial aquí
+      },
+      {"role": "user", "content": f"Contexto:\n{contexto}\nPregunta: {consulta}"},
+  ]
 
 @torch.no_grad()
-def _generar_local(consulta, k=3, max_new_tokens=256, contexto=None, intencion="consulta"):
-    modelo_llm.eval()
+def _generar_local(
+    consulta,
+    k=3,
+    max_new_tokens=256,
+    contexto=None,
+    intencion="consulta",
+    historial="",
+):
+  modelo_llm.eval()
 
-    prompt = tok.apply_chat_template(
-        construirPrompts(consulta, k, contexto, intencion),
-        tokenize=False,
-        add_generation_prompt=True
-    )
+  prompt = tok.apply_chat_template(
+      construirPrompts(consulta, k, contexto, intencion, historial),
+      tokenize=False,
+      add_generation_prompt=True,
+  )
 
-    enc = tok(prompt, return_tensors="pt").to(modelo_llm.device)
+  enc = tok(prompt, return_tensors="pt").to(modelo_llm.device)
 
-    out = modelo_llm.generate(
-        **enc,
-        max_new_tokens=max_new_tokens,
-        do_sample=False,
-        pad_token_id=tok.pad_token_id
-    )
+  out = modelo_llm.generate(
+      **enc,
+      max_new_tokens=max_new_tokens,
+      do_sample=False,
+      pad_token_id=tok.pad_token_id,
+  )
 
-    largo = enc["input_ids"].shape[1]
-    return tok.decode(out[0][largo:], skip_special_tokens=True).strip()
+  largo = enc["input_ids"].shape[1]
+  return tok.decode(out[0][largo:], skip_special_tokens=True).strip()
 
-def _generar_gemini(consulta, k=3, max_new_tokens=256, contexto=None, intencion = "consulta"):
-    if contexto is None:
-        contexto = contextoDeChunks(consulta, k)
-    mensaje_usuario = f"Contexto:\n{contexto}\nPregunta: {consulta}"
+def _generar_gemini(
+    consulta,
+    k=3,
+    max_new_tokens=256,
+    contexto=None,
+    intencion="consulta",
+    historial="",
+):
+  if contexto is None:
+    contexto = contextoDeChunks(consulta, k)
+  mensaje_usuario = f"Contexto:\n{contexto}\nPregunta: {consulta}"
 
-    for intento in range(3):
-        try:
-            respuesta = cliente_gemini.models.generate_content(
-                model=MODELO_GEMINI,
-                contents=mensaje_usuario,
-                config=types.GenerateContentConfig(
-                    system_instruction=obtenerSistema(intencion),
-                    temperature=0.0,
-                    max_output_tokens=max_new_tokens
-                )
-            )
+  for intento in range(3):
+    try:
+      respuesta = cliente_gemini.models.generate_content(
+          model=MODELO_GEMINI,
+          contents=mensaje_usuario,
+          config=types.GenerateContentConfig(
+              system_instruction=obtenerSistema(
+                  intencion, historial
+              ),  # <-- Pasa historial aquí
+              temperature=0.0,
+              max_output_tokens=max_new_tokens,
+          ),
+      )
+      return respuesta.text.strip()
 
-            return respuesta.text.strip()
+    except APIError as e:
+      if e.code == 503:
+        print(f"Gemini saturado. Intento {intento + 1}/3")
+        if intento < 2:
+          time.sleep(2 ** (intento + 1))
+      else:
+        raise
 
-        except APIError as e:
-            if e.code == 503:
-                print(f"Gemini saturado. Intento {intento + 1}/3")
-
-                if intento < 2:
-                    time.sleep(2 ** (intento + 1))
-            else:
-                raise
-
-    return (
-        "El servicio está temporalmente saturado. "
-        "Por favor, intenta nuevamente en unos momentos."
-    )
+  return (
+      "El servicio está temporalmente saturado. "
+      "Por favor, intenta nuevamente en unos momentos."
+  )
 
 def generar(
     consulta,
@@ -171,17 +196,18 @@ def generar(
     max_new_tokens=256,
     proveedor=PROVEEDOR_LLM,
     contexto=None,
-    intencion = "consulta"
+    intencion="consulta",
+    historial: str = "",
 ):
-    if proveedor == "local":
-        return _generar_local(
-            consulta, k, max_new_tokens, contexto, intencion
-        )
+  if proveedor == "local":
+    return _generar_local(
+        consulta, k, max_new_tokens, contexto, intencion, historial
+    )
 
-    elif proveedor == "gemini":
-        return _generar_gemini(
-            consulta, k, max_new_tokens, contexto, intencion
-        )
+  elif proveedor == "gemini":
+    return _generar_gemini(
+        consulta, k, max_new_tokens, contexto, intencion, historial
+    )
 
-    else:
-        raise ValueError(f"Proveedor no soportado: {proveedor}")
+  else:
+    raise ValueError(f"Proveedor no soportado: {proveedor}")
