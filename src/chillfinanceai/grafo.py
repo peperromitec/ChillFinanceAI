@@ -2,6 +2,7 @@ from typing import TypedDict, Annotated
 from langgraph.graph import StateGraph, START, END
 from .rag import clasificacionDeConsultas, contextoDeChunks, detectarEmpresas
 from .generador import generar, PROVEEDOR_LLM
+from .guardrails import revisarEntrada
 
 from langchain_core.messages import AnyMessage
 from langgraph.graph.message import add_messages
@@ -20,6 +21,24 @@ class EstadoDeRag (TypedDict, total = False):
     fuentes: list[dict]
     confianza: str
     se_abstuvo: bool
+
+def nodoRevisarEntrada (estado:EstadoDeRag):
+   consulta = estado["consulta"]
+   ok, mensaje = revisarEntrada(consulta)
+
+   if not ok:
+      print ("consulta bloqueada por guardrails")
+
+      return {
+         "intencion": "bloqueada",
+         "respuesta": mensaje, 
+         "contexto": "",
+         "fuentes": [],
+         "confianza": "",
+         "se_abstuvo": False,
+         "messages": [AIMessage(content= mensaje)]
+      }
+   return {"respuesta": ""}
 
 def nodoClasificar(estado: EstadoDeRag):
   consulta = estado["consulta"]
@@ -124,8 +143,21 @@ def nodoGenerarRespuesta(estado: EstadoDeRag):
   contexto = estado["contexto"]
   proveedor = estado["proveedor"]
   intencion = estado["intencion"]
+  #1.Uso de guardrail umbral (aqui quitamos calculo debido a que esta ruta esta pensando en que puedas hacer calculos aunque no esten en los documentos) 
+  if not contexto.strip() and intencion != "calculo":
+     mensaje = (
+        "No se encontro info sucifientemente relavante para responder"
+     )
 
-  # 1. Recuperar historial y formatearlo
+     return {
+        "respuesta": mensaje, 
+        "fuentes": [],
+        "confianza": "baja",
+        "se_abstuvo": True,
+        "messages": [AIMessage(content = mensaje)]
+     }
+
+  # 2. Recuperar historial y formatearlo
   historial = estado.get("messages", [])
   print("Cantidad de mensajes en estado:", len(historial))
 
@@ -136,7 +168,7 @@ def nodoGenerarRespuesta(estado: EstadoDeRag):
   )
   print("HISTORIAL ENVIADO:\n", repr(historial_texto))
 
-  # 2. Pasarlo a generar()
+  # 3. Pasarlo a generar()
   salida = generar(
       consulta=consulta,
       proveedor=proveedor,
@@ -147,6 +179,10 @@ def nodoGenerarRespuesta(estado: EstadoDeRag):
 
   return {"respuesta": salida["respuesta"],"fuentes": salida["fuentes"], "confianza":salida["confianza"], "se_abstuvo": salida["se_abstuvo"], "messages": [AIMessage(content=salida["respuesta"])]}
 
+def decirditEntrada (estado: EstadoDeRag):
+   if estado.get ("respuesta"):
+      return "finalizar"
+   return "calisificar"
 
 def decidirRuta(estado: EstadoDeRag):
     return estado["intencion"]
@@ -158,6 +194,7 @@ def decidirComparacion(estado: EstadoDeRag):
 grafo = StateGraph(EstadoDeRag)
 
 # Creacion de nodos
+grafo.add_node("revisarEntrada", nodoRevisarEntrada)
 grafo.add_node("clasificar", nodoClasificar)
 grafo.add_node("consulta", nodoConsulta)
 grafo.add_node("comparacion", nodoComparacion)
@@ -168,7 +205,16 @@ grafo.add_node("no reconocida", nodoNoReconocida)
 grafo.add_node("generarRespuesta", nodoGenerarRespuesta)
 
 # Inicio
-grafo.add_edge(START, "clasificar")
+grafo.add_edge(START, "revisarEntrada")
+
+grafo.add_conditional_edges(
+   "revisarEntrada",
+   decirditEntrada,
+   {
+      "finalizar": END, 
+      "clasificar": "clasificar"
+   }
+)
 
 # Decision de camino
 grafo.add_conditional_edges(
@@ -206,10 +252,6 @@ grafo.add_edge("no reconocida", END)
 # Memoria 
 memoria = MemorySaver()
 grafoCompilado = grafo.compile(checkpointer=memoria)
-
-
-
-
 
 
 if __name__ == "__main__":

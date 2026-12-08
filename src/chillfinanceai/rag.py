@@ -8,6 +8,7 @@ from transformers import AutoTokenizer, AutoModelForCausalLM
 from peft import PeftModel
 from pathlib import Path
 import chromadb
+from .guardrails import revisarUmbrual
 
 
 #clasificador entrenado fine tuning lora 
@@ -228,6 +229,9 @@ def reportar(consulta, k=3):
 def contextoDeChunks(consulta, k=3, empresa=None):
 
     resultado = buscar(consulta, k, empresa)
+
+    if not revisarUmbrual(resultado):
+        return ""
 
     contexto = ""
 
