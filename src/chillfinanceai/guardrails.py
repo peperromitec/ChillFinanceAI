@@ -27,6 +27,16 @@ def revisarUmbrual(resultado):
 
     return True 
 
+def enmascararDatos (texto:str):
+    texto = re.sub(
+        r'[\w.+-]+@[\w.-]+\.[A-Za-z]+', "[CORREO OCULTO]", texto
+    ) #esto lo saque de geeksforgeeks por que no sabia enmascararDatos en la pagina "Coincidencia de patrones de correo electronico en python usando expresiones regulares"
+
+    texto = re.sub(
+        r"(?<!\w)(?:\+52[\s-]?)?\d{2,3}[\s-]?\d{3,4}[\s-]?\d{4}(?!\w)", "[TELEFONO OCULTO]", texto # y este lo saque de "Cómo validar un número de teléfono con Python (expresiones regulares)"
+    )
+
+    return texto
 if __name__ == "__main__":
 
     pruebas = [
@@ -43,3 +53,6 @@ if __name__ == "__main__":
         print("Consulta:", consulta[:80])
         print("Resultado:", revisarEntrada(consulta))
         print()
+
+    texto = ("Mi correo es casita@gmail.com y mi telefono es 5512345678")
+    print(enmascararDatos(texto))

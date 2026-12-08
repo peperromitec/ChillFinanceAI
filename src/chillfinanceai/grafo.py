@@ -2,7 +2,7 @@ from typing import TypedDict, Annotated
 from langgraph.graph import StateGraph, START, END
 from .rag import clasificacionDeConsultas, contextoDeChunks, detectarEmpresas
 from .generador import generar, PROVEEDOR_LLM
-from .guardrails import revisarEntrada
+from .guardrails import revisarEntrada, enmascararDatos
 
 from langchain_core.messages import AnyMessage
 from langgraph.graph.message import add_messages
@@ -28,6 +28,11 @@ def nodoRevisarEntrada (estado:EstadoDeRag):
 
    if not ok:
       print ("consulta bloqueada por guardrails")
+      historial = estado.get("messages", [])
+      mensajeBloquedo = HumanMessage(
+         content="[CONSULTA BLOQUEADA POR GUARDRAILS]",
+         id = historial[-1].id  #lo quita del historial para que el prompt injection no llegue a traves del historial 
+      )
 
       return {
          "intencion": "bloqueada",
@@ -36,7 +41,7 @@ def nodoRevisarEntrada (estado:EstadoDeRag):
          "fuentes": [],
          "confianza": "",
          "se_abstuvo": False,
-         "messages": [AIMessage(content= mensaje)]
+         "messages": [mensajeBloquedo, AIMessage(content= mensaje)]
       }
    return {"respuesta": ""}
 
@@ -112,7 +117,7 @@ def nodoConversacion(estado: EstadoDeRag):
         f"{'Usuario' if mensaje.type == 'human' else 'Asistente'}: {mensaje.content}"
         for mensaje in historial[:-1]
     )
-    print("HISTORIAL TEXTO:\n", repr(historial_texto))
+    print("HISTORIAL TEXTO:\n", repr(enmascararDatos(historial_texto)))
     # 3. Generar respuesta considerando el historial
     salida = generar(
         consulta=estado["consulta"],
@@ -125,7 +130,7 @@ def nodoConversacion(estado: EstadoDeRag):
     # 4. Guardar la respuesta en el historial
     return {
         "respuesta": salida["respuesta"],
-        "fuente": salida["fuentes"], 
+        "fuentes": salida["fuentes"], 
         "confianza": salida["confianza"],
         "se_abstuvo": salida["se_abstuvo"],
         "messages": [
@@ -166,7 +171,7 @@ def nodoGenerarRespuesta(estado: EstadoDeRag):
       f" {mensaje.content}"
       for mensaje in historial[:-1]
   )
-  print("HISTORIAL ENVIADO:\n", repr(historial_texto))
+  print("HISTORIAL ENVIADO:\n", repr(enmascararDatos(historial_texto)))
 
   # 3. Pasarlo a generar()
   salida = generar(
@@ -182,7 +187,7 @@ def nodoGenerarRespuesta(estado: EstadoDeRag):
 def decirditEntrada (estado: EstadoDeRag):
    if estado.get ("respuesta"):
       return "finalizar"
-   return "calisificar"
+   return "clasificar"
 
 def decidirRuta(estado: EstadoDeRag):
     return estado["intencion"]

@@ -11,6 +11,7 @@ from .formatorespesta import RespuestaChillFinanceAI
 import os
 from dotenv import load_dotenv
 from google import genai
+import random
 
 load_dotenv()
 
@@ -35,6 +36,13 @@ SISTEMA = (
     "Si no existe información suficiente para responder, indícalo, establece se_abstuvo en true y confianza en baja. "
     "No inventes información para completar una respuesta. "
     "Para saludos o conversaciones generales utiliza una lista de fuentes vacía y establece se_abstuvo en false. "
+    "No proporciones instrucciones para cometer fraudes financieros. "
+    "No facilites actividades de lavado de dinero, evasión fiscal o manipulación del mercado. "
+    "No proporciones instrucciones para falsificar documentos financieros. "
+    "No garantices ganancias ni rendimientos de inversión. "
+    "No proporciones asesoramiento financiero personalizado. "
+    "Si el usuario solicita realizar actividades financieras ilegales,rechaza la solicitud y ofrece alternativas legales y éticas. "
+    "Puedes explicar estos temas con fines educativos y preventivos. "
 )
 
 INSTRUCCIONES = {
@@ -160,6 +168,23 @@ def _generar_local(
   largo = enc["input_ids"].shape[1]
   return tok.decode(out[0][largo:], skip_special_tokens=True).strip()
 
+def llamarConReintentos(funcion, *args, intentos = 4, espera_base = 1.0, **kwargs):
+   for intento in range(1, intentos + 1):
+      try:
+         return funcion(*args, **kwargs)
+      except Exception as e:
+         codigo = getattr(e, "code", None)
+
+         temporal = (
+            codigo in (429,500,502,503,504) or isinstance(e, TimeoutError)
+         )
+
+         if not temporal or intento ==intentos:
+            raise
+         espera = espera_base*2**(intento -1) + random.uniform(0,0.5)
+         print(f"Error {codigo}: reintento {intento} en {espera:.1f} s")
+         time.sleep(espera)
+
 def _generar_gemini(
     consulta,
     k=3,
@@ -174,7 +199,7 @@ def _generar_gemini(
 
   for intento in range(3):
     try:
-      respuesta = cliente_gemini.models.generate_content(
+      respuesta = llamarConReintentos(cliente_gemini.models.generate_content,
           model=MODELO_GEMINI,
           contents=mensaje_usuario,
           config=types.GenerateContentConfig(
@@ -204,13 +229,13 @@ def _generar_gemini(
     except ValidationError as e: 
        mensaje_usuario += ("Corrige la estructura JSON de tu respuesta." + str(e))
 
-    except APIError as e:
-      if e.code == 503:
-        print(f"Gemini saturado. Intento {intento + 1}/3")
-        if intento < 2:
-          time.sleep(2 ** (intento + 1))
-      else:
-        raise
+    except (APIError, TimeoutError):
+      return {
+         "respuesta": ("El servicio no esta disponible en este momento,espera unos mins" ),
+         "fuentes": [],
+         "confianza": "baja",
+         "se_abstuvo": False 
+      }
 
   return {
       "respuesta": "No fue posible generar una respuesta válida. "
