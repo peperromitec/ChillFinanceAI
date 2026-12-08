@@ -17,13 +17,16 @@ class EstadoDeRag (TypedDict, total = False):
     intencion:str
     contexto:str
     respuesta:str
+    fuentes: list[dict]
+    confianza: str
+    se_abstuvo: bool
 
 def nodoClasificar(estado: EstadoDeRag):
   consulta = estado["consulta"]
   intencion = clasificacionDeConsultas(consulta)
   print("Intencion detectada:", intencion)
 
-  return {"intencion": intencion, "respuesta": ""}
+  return {"intencion": intencion, "respuesta": "", "fuentes": [], "confianza": "", "se_abstuvo": False}
 
 def nodoConsulta(estado: EstadoDeRag):
     print("Entrando a consulta")
@@ -92,20 +95,22 @@ def nodoConversacion(estado: EstadoDeRag):
     )
     print("HISTORIAL TEXTO:\n", repr(historial_texto))
     # 3. Generar respuesta considerando el historial
-    respuesta = generar(
+    salida = generar(
         consulta=estado["consulta"],
         proveedor=estado["proveedor"],
         contexto="",
         intencion=estado["intencion"],
         historial=historial_texto,
-        max_new_tokens=150
+        max_new_tokens=4096
     )
-
     # 4. Guardar la respuesta en el historial
     return {
-        "respuesta": respuesta,
+        "respuesta": salida["respuesta"],
+        "fuente": salida["fuentes"], 
+        "confianza": salida["confianza"],
+        "se_abstuvo": salida["se_abstuvo"],
         "messages": [
-            AIMessage(content=respuesta)
+            AIMessage(content=salida["respuesta"])
         ]
     }
 
@@ -132,7 +137,7 @@ def nodoGenerarRespuesta(estado: EstadoDeRag):
   print("HISTORIAL ENVIADO:\n", repr(historial_texto))
 
   # 2. Pasarlo a generar()
-  respuesta = generar(
+  salida = generar(
       consulta=consulta,
       proveedor=proveedor,
       contexto=contexto,
@@ -140,7 +145,7 @@ def nodoGenerarRespuesta(estado: EstadoDeRag):
       historial=historial_texto,  # <-- Asegúrate de que esta línea esté aquí
   )
 
-  return {"respuesta": respuesta, "messages": [AIMessage(content=respuesta)]}
+  return {"respuesta": salida["respuesta"],"fuentes": salida["fuentes"], "confianza":salida["confianza"], "se_abstuvo": salida["se_abstuvo"], "messages": [AIMessage(content=salida["respuesta"])]}
 
 
 def decidirRuta(estado: EstadoDeRag):
@@ -231,6 +236,9 @@ if __name__ == "__main__":
 
     print("\nIntencion:", resultado["intencion"])
     print("\nRespuesta:", resultado["respuesta"])
+    print("\nFuentes:", resultado["fuentes"])
+    print("\nConfianza:", resultado["confianza"])
+    print("\nSe abstuvo:", resultado["se_abstuvo"])
     png_bytes = grafoCompilado.get_graph().draw_mermaid_png()
 
     with open("grafo.png", "wb") as f:

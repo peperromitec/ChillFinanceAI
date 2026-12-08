@@ -6,7 +6,8 @@ from google.genai import types
 import time
 from google.genai.errors import APIError
 from .rag import contextoDeChunks
-
+from pydantic import ValidationError
+from .formatorespesta import RespuestaChillFinanceAI
 import os
 from dotenv import load_dotenv
 from google import genai
@@ -18,13 +19,22 @@ PROVEEDOR_LLM = os.getenv("PROVEEDOR_LLM", "gemini").lower()
 
 SISTEMA = (
     f"Eres ChillFinanceAI, un asistente de análisis financiero. "
-    "Tu objetivo es ayudar a los usuarios a comprender "
-    "información financiera y tomar decisiones informadas. "
+    "Tu objetivo es ayudar a los usuarios a comprender información financiera y tomar decisiones informadas. "
     "Responde en español de manera clara, amable y precisa. "
     "No inventes cifras ni información financiera. "
     "Si no cuentas con información suficiente, indícalo. "
     "Reconoce las limitaciones de tus respuestas. "
     "No garantices rendimientos ni resultados de inversión."
+    "Cita las fuentes utilizadas en tus respuestas. "
+    "Indica el nombre del archivo, el título de la sección "
+    "y el ID del chunk del que obtuviste la información. "
+    "No inventes fuentes ni cites documentos que no aparezcan en el contexto proporcionado. "
+    "Responde siguiendo la estructura JSON solicitada. "
+    "Incluye los campos respuesta, fuentes, confianza y se_abstuvo. "
+    "En fuentes incluye únicamente los documentos utilizados. "
+    "Si no existe información suficiente para responder, indícalo, establece se_abstuvo en true y confianza en baja. "
+    "No inventes información para completar una respuesta. "
+    "Para saludos o conversaciones generales utiliza una lista de fuentes vacía y establece se_abstuvo en false. "
 )
 
 INSTRUCCIONES = {
@@ -125,7 +135,7 @@ def construirPrompts(
 def _generar_local(
     consulta,
     k=3,
-    max_new_tokens=256,
+    max_new_tokens=4096,
     contexto=None,
     intencion="consulta",
     historial="",
@@ -153,7 +163,7 @@ def _generar_local(
 def _generar_gemini(
     consulta,
     k=3,
-    max_new_tokens=256,
+    max_new_tokens=4096,
     contexto=None,
     intencion="consulta",
     historial="",
@@ -173,9 +183,26 @@ def _generar_gemini(
               ),  # <-- Pasa historial aquí
               temperature=0.0,
               max_output_tokens=max_new_tokens,
+              response_mime_type="application/json",
+              response_schema=RespuestaChillFinanceAI,
           ),
       )
-      return respuesta.text.strip()
+      salida = RespuestaChillFinanceAI.model_validate_json(
+          respuesta.text)
+
+      if not validarReferencias(salida, contexto):
+            mensaje_usuario += (
+            "\nCorrige las fuentes de tu respuesta. "
+            "Utiliza únicamente los archivos, secciones "
+            "e identificadores presentes en el contexto."
+        )
+
+            continue
+      
+      return salida.model_dump()
+
+    except ValidationError as e: 
+       mensaje_usuario += ("Corrige la estructura JSON de tu respuesta." + str(e))
 
     except APIError as e:
       if e.code == 503:
@@ -185,15 +212,18 @@ def _generar_gemini(
       else:
         raise
 
-  return (
-      "El servicio está temporalmente saturado. "
-      "Por favor, intenta nuevamente en unos momentos."
-  )
+  return {
+      "respuesta": "No fue posible generar una respuesta válida. "
+      "Por favor, intenta nuevamente.",
+        "fuentes": [],
+        "confianza": "baja",
+        "se_abstuvo": False
+  }
 
 def generar(
     consulta,
     k=3,
-    max_new_tokens=256,
+    max_new_tokens=4096,
     proveedor=PROVEEDOR_LLM,
     contexto=None,
     intencion="consulta",
@@ -211,3 +241,15 @@ def generar(
 
   else:
     raise ValueError(f"Proveedor no soportado: {proveedor}")
+
+def validarReferencias(salida, contexto):
+   for fuente in salida.fuentes:
+      referencia = (
+        "Archivo: " + fuente.archivo + "\n"
+        + "ID del chunk: " + str(fuente.id_chunk) + "\n"
+        + fuente.seccion + "\n"
+    )
+
+      if referencia not in contexto:
+        return False
+   return True
