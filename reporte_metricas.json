@@ -1,0 +1,24 @@
+{
+  "bleu_4_global": 0.0204,
+  "rouge_l_global": 0.0875,
+  "detalle": [
+    {
+      "id": 1,
+      "pregunta": "¿Cuál fue la utilidad neta reportada en el último trimestre?",
+      "intencion_detectada": "consulta",
+      "referencia": "La utilidad neta del trimestre fue de 1,250 millones de pesos, un incremento del 8% anual.",
+      "respuesta_modelo": "¡Hola! Con gusto te ayudo con esa información. \n\nSegún los informes trimestrales de **CasitaInc** para el ejercicio 2025, la utilidad neta reportada en el último trimestre (Q4) fue de **90**.\n\nRecuerda que esta información es solo de carácter informativo y no constituye una recomendación ni garantía de inversión. Si necesitas analizar más datos, aquí estaré.",
+      "bleu_4": 0.0225,
+      "rouge_l": 0.175
+    },
+    {
+      "id": 2,
+      "pregunta": "¿Qué subsidiarias tienen mayor exposición a deuda en dólares?",
+      "intencion_detectada": "comparacion",
+      "referencia": "Las subsidiarias en Norteamérica y Europa concentran el 70% de la deuda denominada en dólares.",
+      "respuesta_modelo": "Indica al menos dos empresas para comparar.",
+      "bleu_4": 0,
+      "rouge_l": 0.0
+    }
+  ]
+}

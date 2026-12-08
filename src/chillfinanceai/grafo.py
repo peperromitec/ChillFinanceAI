@@ -1,4 +1,3 @@
-
 from typing import TypedDict, Annotated
 from langgraph.graph import StateGraph, START, END
 from .rag import clasificacionDeConsultas, contextoDeChunks, detectarEmpresas
@@ -8,8 +7,7 @@ from langchain_core.messages import AnyMessage
 from langgraph.graph.message import add_messages
 from langchain_core.messages import HumanMessage, AIMessage
 from langgraph.checkpoint.memory import MemorySaver
-  
-#caminos que se desarollaron en langgraph 
+
 class EstadoDeRag (TypedDict, total = False):
 
     messages: Annotated[list[AnyMessage], add_messages] # Memoria de mensajes del chat
@@ -38,58 +36,41 @@ def nodoConsulta(estado: EstadoDeRag):
     return {"contexto": contexto}
 
 def nodoComparacion(estado: EstadoDeRag):
-
     print("Entrando a comparacion")
-
     consulta = estado["consulta"]
     k = estado["k"]
-
     empresas = detectarEmpresas(consulta)
-
     print("Empresas detectadas:", empresas)
-
     if len(empresas) < 2:
         return {
             "respuesta": "Indica al menos dos empresas para comparar."
         }
-
     contexto = ""
-
     for empresa in empresas:
 
         contexto += contextoDeChunks(consulta, k, empresa)
         contexto += "\n\n"
-
     return {"contexto": contexto}
 
 
 def nodoCalculo(estado: EstadoDeRag):
     print("Entrando a calculo")
-
     consulta = estado["consulta"]
     k = estado["k"]
-
     contexto = contextoDeChunks(consulta, k)
-
     return {"contexto": contexto}
 
 def nodoRecomendacion(estado: EstadoDeRag):
-
     print("Entrando a recomendacion")
-
     consulta = estado["consulta"]
     k = estado["k"]
-
     empresas = detectarEmpresas(consulta)
-
     contexto = ""
-
     if len(empresas) == 0:
 
         contexto = contextoDeChunks(consulta, k)
 
     else:
-
         for empresa in empresas:
 
             contexto += contextoDeChunks(consulta, k, empresa)
@@ -217,7 +198,7 @@ grafo.add_edge("conversacion", END)
 grafo.add_edge("no reconocida", END)
 
 
-
+# Memoria 
 memoria = MemorySaver()
 grafoCompilado = grafo.compile(checkpointer=memoria)
 

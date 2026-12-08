@@ -44,56 +44,6 @@ with st.sidebar:
     st.session_state.thread_id = str(uuid.uuid4())
     st.rerun()
 
-# 5. Sección de Visualización del Grafo (una sola vez, organizada en pestañas)
-st.subheader("Grafo de conocimiento")
-tab_interactivo, tab_estatico = st.tabs(
-    ["🕸️ Grafo Interactivo", "🖼️ Diagrama Mermaid"]
-)
-
-with tab_interactivo:
-  estructura = grafoCompilado.get_graph()
-
-  nodos = [
-      Node(
-          id=node_id,
-          label=node_id,
-          size=25,
-          color="#FF4B4B" if node_id in ["__start__", "__end__"] else "#1F77B4",
-      )
-      for node_id in estructura.nodes
-  ]
-
-  aristas = [
-      Edge(
-          source=edge.source,
-          target=edge.target,
-          type="CURVE_SMOOTH",
-          label="condicional" if edge.conditional else "",
-      )
-      for edge in estructura.edges
-  ]
-
-  config_grafo = Config(
-      width=800, height=450, directed=True, physics=True, hierarchical=True
-  )
-
-  nodo_seleccionado = agraph(nodes=nodos, edges=aristas, config=config_grafo)
-  if nodo_seleccionado:
-    st.info(f"Nodo seleccionado: **{nodo_seleccionado}**")
-
-with tab_estatico:
-
-  @st.cache_data
-  def generar_grafo_mermaid(_grafo):
-    return _grafo.get_graph().draw_mermaid_png()
-
-  st.image(
-      generar_grafo_mermaid(grafoCompilado),
-      caption="Grafo de estados compilado",
-      use_container_width=True,
-  )
-
-st.divider()
 
 # 6. Inicializar y mostrar historial visual del chat
 if "messages" not in st.session_state:

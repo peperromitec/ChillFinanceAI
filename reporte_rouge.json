@@ -1,0 +1,50 @@
+{
+  "promedios_globales": {
+    "rouge1": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "rouge2": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    }
+  },
+  "detalle": [
+    {
+      "id": 1,
+      "pregunta": "¿Cuál fue la utilidad neta de CasitaInc en el último trimestre?",
+      "intencion_detectada": "comparacion",
+      "referencia": "La utilidad neta reportada por CasitaInc en el trimestre fue de...",
+      "respuesta_modelo": "Indica al menos dos empresas para comparar.",
+      "rouge1": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "rouge2": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    {
+      "id": 2,
+      "pregunta": "Compara los ingresos de CasitaInc y otra empresa de tus documentos.",
+      "intencion_detectada": "comparacion",
+      "referencia": "CasitaInc reportó ingresos por... mientras que la segunda empresa...",
+      "respuesta_modelo": "Indica al menos dos empresas para comparar.",
+      "rouge1": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "rouge2": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    }
+  ]
+}
