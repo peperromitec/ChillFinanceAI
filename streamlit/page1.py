@@ -95,6 +95,17 @@ with tab_estatico:
 
 st.divider()
 
+def mostrarFuentes (fuentes, confianza, se_abstuvo):
+  if confianza:
+    st.caption(f"Confianza del modelo: {confianza}")
+  if se_abstuvo:
+    st.warning("No se encontró info suficiente")
+  if fuentes: 
+    with st.expander(f"Fuentes consultadas ({len(fuentes)})"):
+      for fuente in fuentes:
+        st.markdown(f"{fuente["archivo"]}")
+        st.write(f"Sección: {fuente["seccion"]}")
+        st.caption(f"ID del chunk:{fuente["id_chunk"]}")
 # 6. Inicializar y mostrar historial visual del chat
 if "messages" not in st.session_state:
   st.session_state.messages = []
@@ -102,6 +113,13 @@ if "messages" not in st.session_state:
 for message in st.session_state.messages:
   with st.chat_message(message["role"]):
     st.markdown(message["content"])
+
+    if message["role"] == "assistant":
+      mostrarFuentes(
+        message.get("fuentes", []),
+        message.get("confianza", ""), 
+        message.get("se_abstuvo", False)
+      )
 
 # 7. Capturar nueva pregunta y ejecutar el grafo con memoria
 if prompt := st.chat_input("Haz una consulta financiera..."):
@@ -127,9 +145,17 @@ if prompt := st.chat_input("Haz una consulta financiera..."):
         )
 
         respuesta = resultado["respuesta"]
+        fuentes = resultado["fuentes"]
+        confianza = resultado["confianza"]
+        se_abstuvo = resultado["se_abstuvo"]
       except Exception as e:
         respuesta = f"❌ Error al generar respuesta: {e}"
+        fuentes = []
+        confianza = ""
+        se_abstuvo = False
 
     st.markdown(respuesta)
 
-  st.session_state.messages.append({"role": "assistant", "content": respuesta})
+    mostrarFuentes(fuentes, confianza, se_abstuvo)
+
+  st.session_state.messages.append({"role": "assistant", "content": respuesta, "fuentes": fuentes, "confianza": confianza, "se_abstuvo": se_abstuvo})

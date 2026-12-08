@@ -189,9 +189,20 @@ def _generar_gemini(
       )
       salida = RespuestaChillFinanceAI.model_validate_json(
           respuesta.text)
+
+      if not validarReferencias(salida, contexto):
+            mensaje_usuario += (
+            "\nCorrige las fuentes de tu respuesta. "
+            "Utiliza únicamente los archivos, secciones "
+            "e identificadores presentes en el contexto."
+        )
+
+            continue
       
-      print(salida.model_dump_json(indent=4))
-      return salida.respuesta
+      return salida.model_dump()
+
+    except ValidationError as e: 
+       mensaje_usuario += ("Corrige la estructura JSON de tu respuesta." + str(e))
 
     except APIError as e:
       if e.code == 503:
@@ -201,15 +212,18 @@ def _generar_gemini(
       else:
         raise
 
-  return (
-      "El servicio está temporalmente saturado. "
-      "Por favor, intenta nuevamente en unos momentos."
-  )
+  return {
+      "respuesta": "No fue posible generar una respuesta válida. "
+      "Por favor, intenta nuevamente.",
+        "fuentes": [],
+        "confianza": "baja",
+        "se_abstuvo": False
+  }
 
 def generar(
     consulta,
     k=3,
-    max_new_tokens=256,
+    max_new_tokens=4096,
     proveedor=PROVEEDOR_LLM,
     contexto=None,
     intencion="consulta",
@@ -227,3 +241,15 @@ def generar(
 
   else:
     raise ValueError(f"Proveedor no soportado: {proveedor}")
+
+def validarReferencias(salida, contexto):
+   for fuente in salida.fuentes:
+      referencia = (
+        "Archivo: " + fuente.archivo + "\n"
+        + "ID del chunk: " + str(fuente.id_chunk) + "\n"
+        + fuente.seccion + "\n"
+    )
+
+      if referencia not in contexto:
+        return False
+   return True
