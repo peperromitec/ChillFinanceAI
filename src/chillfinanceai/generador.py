@@ -25,6 +25,11 @@ SISTEMA = (
     "Si no cuentas con información suficiente, indícalo. "
     "Reconoce las limitaciones de tus respuestas. "
     "No garantices rendimientos ni resultados de inversión."
+    "Cita las fuentes utilizadas en tus respuestas. "
+    "Indica el nombre del archivo, el título de la sección "
+    "y el ID del chunk del que obtuviste la información. "
+    "No inventes fuentes ni cites documentos que no "
+    "aparezcan en el contexto proporcionado. "
 )
 
 INSTRUCCIONES = {

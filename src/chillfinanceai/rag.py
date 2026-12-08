@@ -7,6 +7,7 @@ from sentence_transformers import SentenceTransformer
 from transformers import AutoTokenizer, AutoModelForCausalLM
 from peft import PeftModel
 from pathlib import Path
+import chromadb
 
 
 #clasificador entrenado fine tuning lora 
@@ -151,6 +152,33 @@ else:
     df.to_json("datos/chunks.json", orient="records", force_ascii=False, indent=3)
     print("Se generaron chunks y embeddings")
 
+#base de datos vectorial 
+
+empresa = chromadb.PersistentClient(path = "datos/basevec")
+
+coleccion = empresa.get_or_create_collection(
+    name = "empresas",
+    configuration ={
+        "hnsw": {"space": "cosine"}
+    }
+)
+
+if coleccion.count () == 0:
+    coleccion.add(
+        ids = df["id"].astype(str).tolist(), 
+        embeddings = emb.tolist(),
+        documents= df["texto"].tolist(),
+        metadatas =[{
+            "empresa": fila["empresa"],
+            "archivo": fila["empresa"]+".md",
+            "titulo": fila["titulo"],
+            "categoria": fila["categoria"]
+            }
+        for _, fila in df.iterrows()])
+    print("base vectorial chromaDB")
+
+print("Total de chunks en ChromaDB:", coleccion.count())
+
 #rag 
 def similitud_coseno(a, b):
     producto_punto = np.dot(a, b)
@@ -164,28 +192,32 @@ def buscar(consulta, k=3, empresa=None):
         [consulta], normalize_embeddings=True
     )[0]
 
-    scores = emb @ v_consulta
+    filtro = None
 
     if empresa is not None:
+        filtro = {"empresa": empresa}
 
-        indices = np.where(
-            df["empresa"].str.lower() == empresa.lower()
-        )[0]
+    resultado = coleccion.query (
+        query_embeddings=[v_consulta.tolist()],
+        n_results=k,
+        where = filtro, 
+        include=["documents", "metadatas", "distances"]
+    )
 
-        top = indices[np.argsort(-scores[indices])[:k]]
+    filas = []
 
-    else:
-        top = np.argsort(-scores)[:k]
-
-    return pd.DataFrame({
-        "rank": range(1, len(top) + 1),
-        "score": np.round(scores[top], 4),
-        "id": df["id"].iloc[top].values,
-        "empresa": df["empresa"].iloc[top].values,
-        "titulo": df["titulo"].iloc[top].values,
-        "categoria": df["categoria"].iloc[top].values,
-        "texto": df["texto"].iloc[top].values
-    })
+    for i, metadata in enumerate(resultado["metadatas"][0]):
+        filas.append({
+            "rank": i +1,
+            "score": round(1 - resultado["distances"][0][i], 4),
+            "id": int(resultado["ids"][0][i]),
+            "empresa": metadata["empresa"],
+            "archivo": metadata["archivo"],
+            "titulo": metadata["titulo"],
+            "categoria": metadata["categoria"],
+            "texto": resultado["documents"][0][i]
+        })
+    return pd.DataFrame(filas)
 
 def reportar(consulta, k=3):
     print("\n" + "═" * 78)
@@ -202,6 +234,8 @@ def contextoDeChunks(consulta, k=3, empresa=None):
     for _, fila in resultado.iterrows():
 
         contexto += "Empresa: " + fila["empresa"] + "\n"
+        contexto += "Archivo: " + fila["archivo"] + "\n"
+        contexto += "ID del chunk: " + str(fila["id"]) + "\n"
         contexto += fila["titulo"] + "\n"
         contexto += fila["texto"] + "\n\n"
 
