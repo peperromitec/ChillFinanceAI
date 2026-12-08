@@ -6,7 +6,8 @@ from google.genai import types
 import time
 from google.genai.errors import APIError
 from .rag import contextoDeChunks
-
+from pydantic import ValidationError
+from .formatorespesta import RespuestaChillFinanceAI
 import os
 from dotenv import load_dotenv
 from google import genai
@@ -18,8 +19,7 @@ PROVEEDOR_LLM = os.getenv("PROVEEDOR_LLM", "gemini").lower()
 
 SISTEMA = (
     f"Eres ChillFinanceAI, un asistente de análisis financiero. "
-    "Tu objetivo es ayudar a los usuarios a comprender "
-    "información financiera y tomar decisiones informadas. "
+    "Tu objetivo es ayudar a los usuarios a comprender información financiera y tomar decisiones informadas. "
     "Responde en español de manera clara, amable y precisa. "
     "No inventes cifras ni información financiera. "
     "Si no cuentas con información suficiente, indícalo. "
@@ -28,8 +28,13 @@ SISTEMA = (
     "Cita las fuentes utilizadas en tus respuestas. "
     "Indica el nombre del archivo, el título de la sección "
     "y el ID del chunk del que obtuviste la información. "
-    "No inventes fuentes ni cites documentos que no "
-    "aparezcan en el contexto proporcionado. "
+    "No inventes fuentes ni cites documentos que no aparezcan en el contexto proporcionado. "
+    "Responde siguiendo la estructura JSON solicitada. "
+    "Incluye los campos respuesta, fuentes, confianza y se_abstuvo. "
+    "En fuentes incluye únicamente los documentos utilizados. "
+    "Si no existe información suficiente para responder, indícalo, establece se_abstuvo en true y confianza en baja. "
+    "No inventes información para completar una respuesta. "
+    "Para saludos o conversaciones generales utiliza una lista de fuentes vacía y establece se_abstuvo en false. "
 )
 
 INSTRUCCIONES = {
@@ -130,7 +135,7 @@ def construirPrompts(
 def _generar_local(
     consulta,
     k=3,
-    max_new_tokens=256,
+    max_new_tokens=4096,
     contexto=None,
     intencion="consulta",
     historial="",
@@ -158,7 +163,7 @@ def _generar_local(
 def _generar_gemini(
     consulta,
     k=3,
-    max_new_tokens=256,
+    max_new_tokens=4096,
     contexto=None,
     intencion="consulta",
     historial="",
@@ -178,9 +183,15 @@ def _generar_gemini(
               ),  # <-- Pasa historial aquí
               temperature=0.0,
               max_output_tokens=max_new_tokens,
+              response_mime_type="application/json",
+              response_schema=RespuestaChillFinanceAI,
           ),
       )
-      return respuesta.text.strip()
+      salida = RespuestaChillFinanceAI.model_validate_json(
+          respuesta.text)
+      
+      print(salida.model_dump_json(indent=4))
+      return salida.respuesta
 
     except APIError as e:
       if e.code == 503:
