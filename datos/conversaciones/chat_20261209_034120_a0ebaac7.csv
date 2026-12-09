@@ -1,0 +1,3 @@
+﻿turno,thread_id,fecha_guardado,rol,contenido,confianza,se_abstuvo,fuentes
+1,a0ebaac7-306f-4e2c-bf2d-fda23274bb45,2026-12-09 03:44:52,user,¿Hola cómo estas?,,False,[]
+2,a0ebaac7-306f-4e2c-bf2d-fda23274bb45,2026-12-09 03:44:52,assistant,"¡Hola! Estoy muy bien, gracias por preguntar. Soy ChillFinanceAI, tu asistente de análisis financiero. Estoy aquí para ayudarte a comprender información financiera de manera clara y precisa. ¿En qué te puedo ayudar hoy?",alta,False,[]

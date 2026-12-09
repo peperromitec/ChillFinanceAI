@@ -1,0 +1,9 @@
+﻿turno,thread_id,fecha_guardado,rol,contenido,confianza,se_abstuvo,fuentes
+1,d63be504-7b98-45ac-95ac-cd51ee520d29,2026-12-09 03:56:12,user,Activos que cuenta BMV,,False,[]
+2,d63be504-7b98-45ac-95ac-cd51ee520d29,2026-12-09 03:56:12,assistant,"No cuento con información específica sobre los activos de la BMV en el contexto proporcionado, ya que el documento BMV.md solo menciona su perfil de operaciones.",baja,True,[]
+3,d63be504-7b98-45ac-95ac-cd51ee520d29,2026-12-09 03:56:12,user,Información que tengas de BMV,,False,[]
+4,d63be504-7b98-45ac-95ac-cd51ee520d29,2026-12-09 03:56:12,assistant,"Grupo BMV opera los mercados de valores y derivados en México, además de brindar servicios de custodia, compensación, liquidación, proveeduría de precios e información financiera a través de entidades como Indeval, MexDer, Asigna y Valmer.",alta,False,"[{""archivo"": ""BMV.md"", ""seccion"": ""Perfil de la empresa"", ""id_chunk"": 14}]"
+5,d63be504-7b98-45ac-95ac-cd51ee520d29,2026-12-09 03:56:12,user,¿Qué es FEMSA?,,False,[]
+6,d63be504-7b98-45ac-95ac-cd51ee520d29,2026-12-09 03:56:12,assistant,"FEMSA es una empresa multinacional mexicana que participa en la industria de bebidas a través de Coca-Cola FEMSA, y en el sector comercio y proximidad mediante tiendas OXXO, farmacias y estaciones de servicio.",alta,False,"[{""archivo"": ""FEMSA.md"", ""seccion"": ""Perfil de la empresa"", ""id_chunk"": 36}]"
+7,d63be504-7b98-45ac-95ac-cd51ee520d29,2026-12-09 03:56:12,user,¿Qué te pregunte?,,False,[]
+8,d63be504-7b98-45ac-95ac-cd51ee520d29,2026-12-09 03:56:12,assistant,"Me preguntaste sobre los activos con los que cuenta la Bolsa Mexicana de Valores (BMV), información general de la misma institución y qué es FEMSA. Recuerda que no garantizo rendimientos de inversión y estoy aquí para ayudarte con información financiera basada en los documentos disponibles.",alta,False,[]

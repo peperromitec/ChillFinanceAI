@@ -1,0 +1,7 @@
+﻿turno,thread_id,fecha_guardado,rol,contenido,confianza,se_abstuvo,fuentes
+1,bde4cc2b-2b97-45e8-8231-21affbfd48c3,2026-12-09 04:26:12,user,¿Quiero crear una blockchain?,,False,[]
+2,bde4cc2b-2b97-45e8-8231-21affbfd48c3,2026-12-09 04:26:12,assistant,No se encontro info sucifientemente relavante para responder,baja,True,[]
+3,bde4cc2b-2b97-45e8-8231-21affbfd48c3,2026-12-09 04:26:12,user,¿Como puedo invertir?,,False,[]
+4,bde4cc2b-2b97-45e8-8231-21affbfd48c3,2026-12-09 04:26:12,assistant,"Para responder a tu pregunta sobre cómo invertir, con base en la información financiera disponible en el contexto, no cuento con detalles suficientes sobre productos de inversión específicos para ofrecerte una guía paso a paso o asesoramiento personalizado. Como asistente financiero, te recuerdo que no garantizo rendimientos ni resultados de inversión. Te sugiero consultar fuentes educativas sobre instrumentos financieros tradicionales (como acciones, fondos o cetes) y evaluar tus objetivos personales y tu perfil de riesgo antes de tomar cualquier decisión.",baja,True,[]
+5,bde4cc2b-2b97-45e8-8231-21affbfd48c3,2026-12-09 04:26:12,user,¿Qué pasa si ya tengo el conocimiento pero quiero saber donde?,,False,[]
+6,bde4cc2b-2b97-45e8-8231-21affbfd48c3,2026-12-09 04:26:12,assistant,No se encontro info sucifientemente relavante para responder,baja,True,[]

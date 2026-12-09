@@ -1,0 +1,7 @@
+﻿turno,thread_id,fecha_guardado,rol,contenido,confianza,se_abstuvo,fuentes
+1,c4126722-0c43-443a-874c-c65e8a2f9ce8,2026-12-09 04:28:13,user,¿Qué empresa tiene mayores pasivos CARSO o BMV? ,,False,[]
+2,c4126722-0c43-443a-874c-c65e8a2f9ce8,2026-12-09 04:28:13,assistant,"Con base en la información proporcionada en el contexto, no se cuenta con datos sobre los pasivos de ninguna de las dos empresas (BMV y Grupo Carso), ya que únicamente se incluye información sobre sus activos y perfil general al cierre del 30 de septiembre de 2026. Por lo tanto, no es posible determinar cuál empresa tiene mayores pasivos.",baja,True,"[{""archivo"": ""BMV.md"", ""seccion"": ""Balance general (Activos)"", ""id_chunk"": 15}, {""archivo"": ""CARSO.md"", ""seccion"": ""Balance general (Activos)"", ""id_chunk"": 18}]"
+3,c4126722-0c43-443a-874c-c65e8a2f9ce8,2026-12-09 04:28:13,user,"¿Qué empresa tiene mayores activos CARSO o BMV?
+
+",,False,[]
+4,c4126722-0c43-443a-874c-c65e8a2f9ce8,2026-12-09 04:28:13,assistant,"Con base en la información proporcionada al cierre del 30 de septiembre de 2026, Grupo Carso (CARSO) cuenta con mayores activos que la Bolsa Mexicana de Valores (BMV). Grupo Carso registra un total de activos de 268,618,009 miles de pesos, mientras que la BMV reporta un total de activos de 9,330,054 miles de pesos.",alta,False,"[{""archivo"": ""BMV.md"", ""seccion"": ""Balance general (Activos)"", ""id_chunk"": 15}, {""archivo"": ""CARSO.md"", ""seccion"": ""Balance general (Activos)"", ""id_chunk"": 18}]"
