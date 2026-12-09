@@ -700,6 +700,7 @@ dependencies = [
     { name = "streamlit-agraph" },
     { name = "streamlit-mermaid" },
     { name = "tabulate" },
+    { name = "torch" },
     { name = "transformers" },
 ]
 
@@ -733,6 +734,7 @@ requires-dist = [
     { name = "streamlit-agraph", specifier = ">=0.0.45" },
     { name = "streamlit-mermaid", specifier = ">=0.2.0" },
     { name = "tabulate", specifier = ">=0.10.0" },
+    { name = "torch", specifier = ">=2.15.0" },
     { name = "transformers", specifier = ">=5.24.1" },
 ]
 

@@ -1,23 +1,40 @@
 import streamlit as st
 import pandas as pd
 from pathlib import Path
+from transformers import pipeline
 
 st.set_page_config(page_title="Noticias e Insights - ChillFinanceAI", layout="wide")
 st.title("📰 Monitor de Noticias Financieras")
 
-# 1. Cargar datos (ajusta la ruta según tu carpeta)
 RUTA_DATOS = Path(__file__).resolve().parent.parent / "datos" / "noticias_1mb.json"
 
+# 1. Cargar el modelo en memoria una sola vez
+@st.cache_resource
+def cargar_modelo_sentimiento():
+    # truncation=True evita errores si la noticia supera los 512 tokens de BERT
+    return pipeline("sentiment-analysis", model="ProsusAI/finbert", truncation=True, max_length=512)
+
+# 2. Cargar datos y aplicar el modelo solo si faltan las columnas
 @st.cache_data
 def cargar_noticias():
     df = pd.read_json(RUTA_DATOS)
-    # Asegurar que exista la columna 'sentimiento' (por si aún no corres FinBERT/Gemini en todas)
-    if "sentimiento" not in df.columns:
-        # Valores de ejemplo si aún no etiquetas todo el dataset
-        import numpy as np
-        df["sentimiento"] = np.random.choice(["positive", "negative", "neutral"], size=len(df))
-    if "confianza" not in df.columns:
-        df["confianza"] = 0.85
+    
+    if "sentimiento" not in df.columns or "confianza" not in df.columns:
+        clasificador = cargar_modelo_sentimiento()
+        
+        # Combinar título y texto para dar mejor contexto al modelo
+        textos = (df["titulo"].fillna("") + ". " + df["texto"].fillna("")).tolist()
+        
+        with st.spinner("Analizando sentimiento de las noticias con FinBERT..."):
+            # batch_size acelera el procesamiento en lote
+            resultados = clasificador(textos, batch_size=16)
+        
+        df["sentimiento"] = [r["label"].lower() for r in resultados]
+        df["confianza"] = [round(r["score"], 4) for r in resultados]
+        
+        # Opcional: guardar el JSON ya etiquetado para no volver a procesarlo nunca
+        df.to_json(RUTA_DATOS, orient="records", force_ascii=False, indent=2)
+        
     return df
 
 df = cargar_noticias()

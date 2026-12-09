@@ -9,7 +9,7 @@ dashboard = st.Page(
 
 analisis = st.Page(
     "page2.py",
-    title="Machine Learning",
+    title="Noticias financieras",
     icon="📈"
 )
 
