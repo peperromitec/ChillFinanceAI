@@ -1,5 +1,5 @@
 import re
-
+"""Guardrail umbral de relevancia semántica"""
 UMBRAL_SIMILITUD = 0.35
 
 PATRONES_INYECCION = [
@@ -26,7 +26,7 @@ def revisarUmbrual(resultado):
         return False
 
     return True 
-
+"""Protección de datos personales, nombre y numero telefonico"""
 def enmascararDatos (texto:str):
     texto = re.sub(
         r'[\w.+-]+@[\w.-]+\.[A-Za-z]+', "[CORREO OCULTO]", texto
@@ -37,6 +37,8 @@ def enmascararDatos (texto:str):
     )
 
     return texto
+
+"""PRUEBAS"""
 if __name__ == "__main__":
 
     pruebas = [

@@ -89,6 +89,7 @@ INSTRUCCIONES = {
 }
 
 def obtenerSistema(intencion: str, historial: str = ""):
+    """Prompt sistema con instrucciones e historial"""
     return (
         SISTEMA
         + "\n\nHISTORIAL DE CONVERSACIÓN:\n"
@@ -125,6 +126,7 @@ else:
 def construirPrompts(
     consulta, k=3, contexto=None, intencion="consulta", historial=""
 ):
+  """Construccion de mensajes de sistema y usuario para el modelo local con el rag y consulta"""
 
   if contexto is None:
     contexto = contextoDeChunks(consulta, k)
@@ -169,6 +171,7 @@ def _generar_local(
   return tok.decode(out[0][largo:], skip_special_tokens=True).strip()
 
 def llamarConReintentos(funcion, *args, intentos = 4, espera_base = 1.0, **kwargs):
+   """Manejo de errores temporales con 4 intentos y jitter, errores permanentes no generan reintentos (503, 504, 502, 249 y 500)"""
    for intento in range(1, intentos + 1):
       try:
          return funcion(*args, **kwargs)
@@ -193,6 +196,7 @@ def _generar_gemini(
     intencion="consulta",
     historial="",
 ):
+  """Respuesta de API de GEemini, estructura JSON y fuentes ccitas, tres intentos para corregir respuesta"""
   if contexto is None:
     contexto = contextoDeChunks(consulta, k)
   mensaje_usuario = f"Contexto:\n{contexto}\nPregunta: {consulta}"
@@ -228,7 +232,7 @@ def _generar_gemini(
 
     except ValidationError as e: 
        mensaje_usuario += ("Corrige la estructura JSON de tu respuesta." + str(e))
-
+    #manejo de errores ante fallas de la API
     except (APIError, TimeoutError):
       return {
          "respuesta": ("El servicio no esta disponible en este momento,espera unos mins" ),
@@ -254,6 +258,7 @@ def generar(
     intencion="consulta",
     historial: str = "",
 ):
+  """Generar respuestas con un modelo local o gemini, ambos """
   if proveedor == "local":
     return _generar_local(
         consulta, k, max_new_tokens, contexto, intencion, historial
@@ -267,6 +272,7 @@ def generar(
   else:
     raise ValueError(f"Proveedor no soportado: {proveedor}")
 
+"""Guardrail de validación de fuentes exiten con rag y no se aceptan referencias inexistentes"""
 def validarReferencias(salida, contexto):
    for fuente in salida.fuentes:
       referencia = (
