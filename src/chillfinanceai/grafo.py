@@ -23,6 +23,7 @@ class EstadoDeRag (TypedDict, total = False):
     se_abstuvo: bool
 
 def nodoRevisarEntrada (estado:EstadoDeRag):
+   """vALIDACION DE ENTRADA CON GUARDRAILS """
    consulta = estado["consulta"]
    ok, mensaje = revisarEntrada(consulta)
 
