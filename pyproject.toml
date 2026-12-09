@@ -8,7 +8,11 @@ authors = [
 ]
 requires-python = ">=3.12"
 dependencies = [
+    "chromadb>=1.5.9",
     "faiss-cpu>=1.16.0",
+    "google-api-python-client>=2.204.0",
+    "google-auth-httplib2>=0.4.4",
+    "google-auth-oauthlib>=1.5.0",
     "google-genai>=3.7.0",
     "langchain>=1.5.2",
     "langchain-community>=0.4.2",
@@ -24,6 +28,7 @@ dependencies = [
     "paddlex[ocr]>=3.7.2",
     "pandas>=3.1.1",
     "peft>=0.22.0",
+    "pydantic>=2.14.4",
     "pymupdf>=2.2",
     "rouge-score>=0.1.2",
     "sentence-transformers>=6.3.0",

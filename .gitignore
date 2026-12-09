@@ -15,3 +15,5 @@ __pycache__/
 # Cache
 .cache/
 .pytest_cache/
+credentials.json
+token.json

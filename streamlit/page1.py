@@ -10,7 +10,7 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 if str(ROOT_DIR) not in sys.path:
   sys.path.append(str(ROOT_DIR))
 
-
+st.header("💬 Chat financiero")
 # 2. Cachear la carga del motor RAG (una sola vez en toda la sesión del servidor)
 @st.cache_resource
 def cargar_motor_rag():

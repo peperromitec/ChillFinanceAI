@@ -1,0 +1,22 @@
+{
+    "capital_total": 20000.0,
+    "perfil": "Conservador",
+    "horizonte_meses": 1,
+    "recomendaciones": [
+        {
+            "instrumento": "BONDDIA",
+            "monto": 20000.0,
+            "fecha_inversion": "2023-10-01",
+            "fecha_vencimiento": "2023-11-01",
+            "rendimiento_estimado": 11.0,
+            "nivel_riesgo": "bajo",
+            "justificacion": "Se propone BONDDIA debido a la necesidad de liquidez inmediata expresada por el usuario y su perfil conservador, permitiendo disponibilidad diaria de los recursos en pesos mexicanos."
+        }
+    ],
+    "efectivo_disponible": 0.0,
+    "explicacion_general": "Dado que el horizonte de inversión es de un mes y el usuario requiere liquidez inmediata para un fondo de emergencia con perfil conservador, se sugiere destinar la totalidad del capital a un instrumento gubernamental de alta liquidez como BONDDIA. Las tasas son estimadas y sujetas a la fluctuación de la tasa de referencia de Banco de México.",
+    "advertencias": [
+        "Los rendimientos pasados no garantizan rendimientos futuros.",
+        "Las tasas de interés de los instrumentos gubernamentales son variables y están sujetas a las condiciones macroeconómicas del país."
+    ]
+}

@@ -1,114 +1,436 @@
 [
    {
       "id":1,
+      "empresa":"AeroP",
+      "titulo":"Información general",
+      "texto":"Empresa: Grupo Aeroportuario del Pacífico, S.A.B. de C.V. (GAP)\nSector: Industrial\nIndustria: Infraestructura y operación aeroportuaria\nPaís: México\nMoneda: MXN\nUnidad: Miles de pesos\nFuente: Bolsa Mexicana de Valores (BMV) - Trimestre 3, 2026 (Cierre al 2026-09-30)",
+      "categoria":"Finanzas"
+   },
+   {
+      "id":2,
+      "empresa":"AeroP",
+      "titulo":"Perfil de la empresa",
+      "texto":"GAP administra, opera y desarrolla doce aeropuertos en la región del Pacífico y centro de México (incluyendo Guadalajara y Tijuana), además de dos aeropuertos en Jamaica (Montego Bay y Kingston).",
+      "categoria":"Finanzas"
+   },
+   {
+      "id":3,
+      "empresa":"AeroP",
+      "titulo":"Balance general (Activos)",
+      "texto":"| Concepto | 2026-09-30 | 2025-12-31 |\n|---|---:|---:|\n| Efectivo y equivalentes de efectivo | 23,939,139 | 10,453,198 |\n| Clientes y otras cuentas por cobrar | 3,552,909 | 3,749,190 |\n| Impuestos por recuperar | 1,522,378 | 1,021,535 |\n| Total de activos circulantes | 29,014,426 | 15,223,923 |\n| Propiedades, planta y equipo | 58,164,378 | 51,997,017 |\n| Activos por derechos de uso | 70,445 | 94,536 |\n| Crédito mercantil | 37,926,450 | 0 |\n| Activos intangibles distintos al crédito mercantil | 10,866,290 | 11,884,590 |\n| Activos por impuestos diferidos | 9,090,910 | 8,756,266 |\n| Otros activos no financieros no circulantes | 1,288,851 | 183,943 |\n| Total de activos no circulantes | 117,407,324 | 72,916,352 |\n| Total de activos | 146,421,750 | 88,140,275 |",
+      "categoria":"Finanzas"
+   },
+   {
+      "id":4,
+      "empresa":"AeroSur",
+      "titulo":"Información general",
+      "texto":"Empresa: Grupo Aeroportuario del Sureste, S.A.B. de C.V. (ASUR)\nSector: Industrial\nIndustria: Infraestructura y operación aeroportuaria\nPaís: México\nMoneda: MXN\nUnidad: Miles de pesos\nFuente: Bolsa Mexicana de Valores (BMV) - Trimestre 3, 2026 (Cierre al 2026-09-30)",
+      "categoria":"Finanzas"
+   },
+   {
+      "id":5,
+      "empresa":"AeroSur",
+      "titulo":"Perfil de la empresa",
+      "texto":"ASUR es un operador aeroportuario internacional que administra nueve aeropuertos en el sureste de México (incluyendo Cancún), así como terminales aéreas en Puerto Rico y Colombia.",
+      "categoria":"Finanzas"
+   },
+   {
+      "id":6,
+      "empresa":"AeroSur",
+      "titulo":"Balance general (Activos)",
+      "texto":"| Concepto | 2026-09-30 | 2025-12-31 |\n|---|---:|---:|\n| Efectivo y equivalentes de efectivo | 20,091,816 | 11,116,335 |\n| Clientes y otras cuentas por cobrar | 7,684,365 | 5,555,221 |\n| Impuestos por recuperar | 1,004,256 | 1,112,994 |\n| Otros activos financieros | 269,672 | 0 |\n| Inventarios | 76,941 | 93,237 |\n| Total de activos circulantes | 29,127,050 | 17,877,787 |\n| Otros activos financieros no circulantes | 391,573 | 0 |\n| Inversiones en subsidiarias, negocios conjuntos y asociadas | 1,565,385 | 283,108 |\n| Propiedades, planta y equipo | 456,289 | 285,807 |\n| Propiedades de inversión | 12,522,816 | 12,758,949 |\n| Activos por derechos de uso | 24,844 | 17,261 |\n| Activos intangibles distintos al crédito mercantil | 101,744,791 | 58,022,949 |\n| Activos por impuestos diferidos | 3,093,966 | 0 |\n| Total de activos no circulantes | 119,799,664 | 71,368,074 |\n| Total de activos | 148,926,714 | 89,245,861 |",
+      "categoria":"Finanzas"
+   },
+   {
+      "id":7,
+      "empresa":"BAJIO",
+      "titulo":"Información general",
+      "texto":"Empresa: Banco del Bajío, S.A., Institución de Banca Múltiple (BBAJIO)\nSector: Financiero\nIndustria: Banca comercial y empresarial\nPaís: México\nMoneda: MXN\nUnidad: Pesos\nFuente: Bolsa Mexicana de Valores (BMV) - Trimestre 3, 2026 (Al 30 de septiembre de 2026 y 2025)",
+      "categoria":"Finanzas"
+   },
+   {
+      "id":8,
+      "empresa":"BAJIO",
+      "titulo":"Perfil de la empresa",
+      "texto":"Banco del Bajío (BanBajío) es una institución financiera mexicana especializada en banca empresarial, pymes, sector agroalimentario y banca de consumo.",
+      "categoria":"Finanzas"
+   },
+   {
+      "id":9,
+      "empresa":"BAJIO",
+      "titulo":"Balance general (Activos Bancarios)",
+      "texto":"| Concepto | 2026-09-30 | 2025-09-30 |\n|---|---:|---:|\n| Efectivo y equivalentes de efectivo | 43,340,963,446 | 19,515,494,476 |\n| Inversiones en instrumentos financieros | 36,344,807,686 | 31,836,004,425 |\n| Deudores por reporto | 29,005,327,085 | 50,010,831,986 |\n| Instrumentos financieros derivados | 201,360,387 | 211,731,275 |\n| Cartera de crédito con riesgo de crédito etapa 1 | 302,642,004,709 | 258,950,190,465 |\n| Cartera de crédito con riesgo de crédito etapa 2 | 4,112,410,866 | 3,955,756,483 |\n| Cartera de crédito con riesgo de crédito etapa 3 | 5,614,183,859 | 5,293,258,491 |\n| Total Activo | 437,319,246,821 | 383,225,065,319 |",
+      "categoria":"Finanzas"
+   },
+   {
+      "id":10,
+      "empresa":"Banorte",
+      "titulo":"Información general",
+      "texto":"Empresa: Grupo Financiero Banorte, S.A.B. de C.V. (GFNORTE)\nSector: Financiero\nIndustria: Banca múltiple, seguros, pensiones y casa de bolsa\nPaís: México\nMoneda: MXN\nUnidad: Pesos\nFuente: Bolsa Mexicana de Valores (BMV) - Trimestre 3, 2026 (Al 30 de septiembre de 2026 y 2025)",
+      "categoria":"Finanzas"
+   },
+   {
+      "id":11,
+      "empresa":"Banorte",
+      "titulo":"Perfil de la empresa",
+      "texto":"Grupo Financiero Banorte es una de las instituciones financieras más grandes de México, ofreciendo servicios de banca comercial y corporativa, afores, seguros, pensiones, arrendamiento y casa de bolsa.",
+      "categoria":"Finanzas"
+   },
+   {
+      "id":12,
+      "empresa":"Banorte",
+      "titulo":"Balance general (Activos Financieros y Cartera de Crédito)",
+      "texto":"| Concepto | 2026-09-30 | 2025-09-30 |\n|---|---:|---:|\n| Activo Total | 2,793,577,738,476 | 2,509,263,445,084 |\n| Efectivo y equivalentes de efectivo | 108,399,843,558 | 97,536,974,947 |\n| Cuentas de margen (instrumentos financieros derivados) | 4,106,874,507 | 3,781,197,846 |\n| Inversiones en instrumentos financieros | 1,106,812,124,041 | 994,419,370,915 |\n| Deudores por reporto | 2,758,159,854 | 3,499,999,878 |\n| Instrumentos financieros derivados | 17,892,281,498 | 18,281,891,749 |\n| Cartera de crédito con riesgo de crédito Etapa 1 | 1,320,846,304,198 | 1,189,456,047,681 |\n| Cartera de crédito con riesgo de crédito Etapa 2 | 12,485,585,641 | 10,406,625,413 |\n| Cartera de crédito con riesgo de crédito Etapa 3 | 19,113,685,823 | 16,753,989,075 |",
+      "categoria":"Finanzas"
+   },
+   {
+      "id":13,
+      "empresa":"BMV",
+      "titulo":"Información general",
+      "texto":"Empresa: Bolsa Mexicana de Valores, S.A.B. de C.V. (BOLSA \/ BOLSAA)\nSector: Financiero\nIndustria: Infraestructura de mercados financieros y bolsas de valores\nPaís: México\nMoneda: MXN\nUnidad: Miles de pesos\nFuente: Bolsa Mexicana de Valores (BMV) - Trimestre 3, 2026 (Cierre al 2026-09-30)",
+      "categoria":"Finanzas"
+   },
+   {
+      "id":14,
+      "empresa":"BMV",
+      "titulo":"Perfil de la empresa",
+      "texto":"Grupo BMV opera los mercados de valores y derivados en México, además de brindar servicios de custodia, compensación, liquidación, proveeduría de precios e información financiera a través de entidades como Indeval, MexDer, Asigna y Valmer.",
+      "categoria":"Finanzas"
+   },
+   {
+      "id":15,
+      "empresa":"BMV",
+      "titulo":"Balance general (Activos)",
+      "texto":"| Concepto | 2026-09-30 | 2025-12-31 |\n|---|---:|---:|\n| Efectivo y equivalentes de efectivo | 3,649,491 | 3,792,606 |\n| Clientes y otras cuentas por cobrar | 552,885 | 392,088 |\n| Impuestos por recuperar | 108,561 | 122,431 |\n| Total de activos circulantes | 4,310,937 | 4,307,125 |\n| Clientes y otras cuentas por cobrar no circulantes | 135,100 | 109,555 |\n| Otros activos financieros no circulantes | 0 | 82,118 |\n| Inversiones en subsidiarias, negocios conjuntos y asociadas | 26,431 | 26,189 |\n| Propiedades, planta y equipo | 407,114 | 417,107 |\n| Activos por derechos de uso | 343,270 | 449,250 |\n| Crédito mercantil | 3,083,600 | 3,083,600 |\n| Activos intangibles distintos al crédito mercantil | 898,890 | 743,424 |\n| Activos por impuestos diferidos | 110,367 | 98,321 |\n| Otros activos no financieros no circulantes | 14,345 | 14,894 |\n| Total de activos no circulantes | 5,019,117 | 5,024,458 |\n| Total de activos | 9,330,054 | 9,331,583 |",
+      "categoria":"Finanzas"
+   },
+   {
+      "id":16,
+      "empresa":"CARSO",
+      "titulo":"Información general",
+      "texto":"Empresa: Grupo Carso, S.A.B. de C.V. (GCARSO)\nSector: Industrial \/ Conglomerado\nIndustria: Comercio, industria, infraestructura y energía\nPaís: México\nMoneda: MXN\nUnidad: Miles de pesos\nFuente: Bolsa Mexicana de Valores (BMV) - Trimestre 3, 2026 (Cierre al 2026-09-30)",
+      "categoria":"Finanzas"
+   },
+   {
+      "id":17,
+      "empresa":"CARSO",
+      "titulo":"Perfil de la empresa",
+      "texto":"Grupo Carso es uno de los conglomerados más grandes de América Latina, con operaciones diversificadas en los sectores comercial (Grupo Sanborns), industrial (Grupo Condumex), infraestructura y construcción (CICSA), y energía (Carso Energy).",
+      "categoria":"Finanzas"
+   },
+   {
+      "id":18,
+      "empresa":"CARSO",
+      "titulo":"Balance general (Activos)",
+      "texto":"| Concepto | 2026-09-30 | 2025-12-31 |\n|---|---:|---:|\n| Efectivo y equivalentes de efectivo | 24,530,669 | 23,596,680 |\n| Clientes y otras cuentas por cobrar | 71,183,873 | 56,025,036 |\n| Impuestos por recuperar | 1,253,010 | 1,307,273 |\n| Inventarios | 29,664,009 | 29,326,721 |\n| Activos mantenidos para la venta | 557,032 | 557,075 |\n| Total de activos circulantes | 127,188,593 | 110,812,785 |\n| Clientes y otras cuentas por cobrar no circulantes | 14,551,221 | 14,379,503 |\n| Inventarios no circulantes | 971,283 | 971,283 |\n| Otros activos financieros no circulantes | 0 | 6,473 |\n| Inversiones en subsidiarias, negocios conjuntos y asociadas | 21,619,539 | 38,338,040 |\n| Propiedades, planta y equipo | 72,673,633 | 71,532,249 |\n| Propiedades de inversión | 7,895,341 | 7,886,716 |\n| Activos por derechos de uso | 4,778,594 | 4,995,611 |\n| Crédito mercantil | 7,657,039 | 5,567,157 |\n| Activos intangibles distintos al crédito mercantil | 1,344,402 | 2,096,095 |\n| Activos por impuestos diferidos | 7,191,635 | 7,797,736 |\n| Otros activos no financieros no circulantes | 2,746,729 | 2,480,996 |\n| Total de activos no circulantes | 141,429,416 | 156,051,859 |\n| Total de activos | 268,618,009 | 266,864,644 |",
+      "categoria":"Finanzas"
+   },
+   {
+      "id":19,
       "empresa":"CasitaInc",
       "titulo":"Información general",
       "texto":"Empresa: CasitaInc\nSector: Tecnología\nIndustria: Automatización residencial\nPaís: México\nMoneda: MXN\nUnidad: Millones de pesos\nFuente: Datos ficticios para pruebas de ChillFinanceAI.",
       "categoria":"Finanzas"
    },
    {
-      "id":2,
+      "id":20,
       "empresa":"CasitaInc",
       "titulo":"Perfil de la empresa",
       "texto":"CasitaInc es una empresa mexicana dedicada al desarrollo\nde dispositivos inteligentes para hogares, sistemas de\nseguridad y soluciones de automatización residencial.\n\nSus principales ingresos provienen de la venta de\ndispositivos electrónicos y suscripciones a servicios\ndigitales.",
       "categoria":"Finanzas"
    },
    {
-      "id":3,
+      "id":21,
       "empresa":"CasitaInc",
       "titulo":"Estado de resultados",
       "texto":"| Concepto | 2025 | 2024 | 2023 |\n|---|---:|---:|---:|\n| Ingresos | 2000 | 1700 | 1400 |\n| Costos | 1300 | 1100 | 950 |\n| Utilidad bruta | 700 | 600 | 450 |\n| Gastos operativos | 300 | 270 | 230 |\n| Utilidad operativa | 400 | 330 | 220 |\n| Utilidad neta | 280 | 230 | 150 |",
       "categoria":"Finanzas"
    },
    {
-      "id":4,
+      "id":22,
       "empresa":"CasitaInc",
       "titulo":"Balance general",
       "texto":"| Concepto | 2025 | 2024 | 2023 |\n|---|---:|---:|---:|\n| Activos circulantes | 900 | 800 | 650 |\n| Activos no circulantes | 1600 | 1400 | 1250 |\n| Activos totales | 2500 | 2200 | 1900 |\n| Pasivos circulantes | 450 | 400 | 350 |\n| Pasivos no circulantes | 850 | 800 | 750 |\n| Pasivos totales | 1300 | 1200 | 1100 |\n| Capital contable | 1200 | 1000 | 800 |",
       "categoria":"Finanzas"
    },
    {
-      "id":5,
+      "id":23,
       "empresa":"CasitaInc",
       "titulo":"Estado de flujo de efectivo",
       "texto":"| Concepto | 2025 | 2024 | 2023 |\n|---|---:|---:|---:|\n| Flujo operativo | 420 | 350 | 280 |\n| Flujo de inversión | -250 | -200 | -180 |\n| Flujo de financiamiento | -80 | -70 | -50 |\n| Flujo neto de efectivo | 90 | 80 | 50 |\n| Efectivo inicial | 280 | 200 | 150 |\n| Efectivo final | 370 | 280 | 200 |",
       "categoria":"Finanzas"
    },
    {
-      "id":6,
+      "id":24,
       "empresa":"CasitaInc",
       "titulo":"Precios históricos de acciones",
       "texto":"Precios de cierre anual expresados en pesos mexicanos.\n\n| Año | Precio por acción |\n|---|---:|\n| 2023 | 35 |\n| 2024 | 42 |\n| 2025 | 48 |",
       "categoria":"Finanzas"
    },
    {
-      "id":7,
+      "id":25,
       "empresa":"CasitaInc",
       "titulo":"Historial de dividendos",
       "texto":"Dividendos anuales expresados en pesos mexicanos por acción.\n\n| Año | Dividendo por acción |\n|---|---:|\n| 2023 | 1.00 |\n| 2024 | 1.20 |\n| 2025 | 1.50 |",
       "categoria":"Finanzas"
    },
    {
-      "id":8,
+      "id":26,
       "empresa":"CasitaInc",
       "titulo":"Factores de riesgo",
       "texto":"CasitaInc enfrenta riesgos relacionados con:\n\n- Incremento en los costos de componentes electrónicos.\n- Dependencia de proveedores internacionales.\n- Competencia en el mercado de hogares inteligentes.\n- Vulnerabilidades de ciberseguridad.\n- Fluctuaciones del tipo de cambio.\n- Disminución de la demanda de productos tecnológicos.\n- Endeudamiento y aumento de las tasas de interés.",
       "categoria":"Finanzas"
    },
    {
-      "id":9,
+      "id":27,
       "empresa":"CasitaInc",
       "titulo":"Informes trimestrales",
       "texto":"Resultados correspondientes al ejercicio 2025.\n\n| Trimestre | Ingresos | Utilidad neta |\n|---|---:|---:|\n| Q1 | 450 | 55 |\n| Q2 | 480 | 65 |\n| Q3 | 510 | 70 |\n| Q4 | 560 | 90 |",
       "categoria":"Finanzas"
    },
    {
-      "id":10,
+      "id":28,
       "empresa":"CasitaInc",
       "titulo":"Estrategia de crecimiento",
       "texto":"La empresa busca expandir sus operaciones mediante\nel desarrollo de nuevos dispositivos inteligentes,\nla incorporación de inteligencia artificial en sus\nproductos y la expansión hacia mercados internacionales.\n\nTambién pretende aumentar sus ingresos recurrentes\nmediante servicios de suscripción.",
       "categoria":"Finanzas"
    },
    {
-      "id":11,
+      "id":29,
       "empresa":"CasitaInc",
       "titulo":"Perspectivas financieras",
       "texto":"CasitaInc presenta un crecimiento sostenido de ingresos\ny utilidades entre 2023 y 2025. Sin embargo, mantiene\nun nivel considerable de pasivos y enfrenta riesgos\nasociados a la competencia tecnológica.",
       "categoria":"Finanzas"
    },
    {
-      "id":12,
+      "id":30,
       "empresa":"ChillFinances",
       "titulo":"Información general",
       "texto":"Empresa: Chill Technologies\nSector: Tecnología\nPaís: México\nMoneda: MXN\nUnidad: Millones de pesos",
       "categoria":"Finanzas"
    },
    {
-      "id":13,
+      "id":31,
       "empresa":"ChillFinances",
       "titulo":"Estado de resultados",
       "texto":"| Concepto | 2025 | 2024 |\n|---|---:|---:|\n| Ingresos | 1500 | 1200 |\n| Costos | 900 | 800 |\n| Utilidad bruta | 600 | 400 |\n| Utilidad neta | 350 | 250 |",
       "categoria":"Finanzas"
    },
    {
-      "id":14,
+      "id":32,
       "empresa":"ChillFinances",
       "titulo":"Balance general",
       "texto":"Durante 2025, la empresa registró activos totales\nde 3000 millones de pesos y pasivos totales\nde 1200 millones de pesos.",
       "categoria":"Finanzas"
    },
    {
-      "id":15,
+      "id":33,
       "empresa":"ChillFinances",
       "titulo":"Factores de riesgo",
       "texto":"La empresa enfrenta riesgos relacionados con\nla competencia tecnológica, la inflación y\nla dependencia de proveedores internacionales.",
       "categoria":"Finanzas"
    },
    {
-      "id":16,
+      "id":34,
       "empresa":"ChillFinances",
       "titulo":"Estrategia empresarial",
       "texto":"La empresa planea invertir en inteligencia\nartificial y expandir sus operaciones en\nAmérica Latina.\n\n<!--Estos son datos ficticios pero son utiles para ir haciendo el rag >",
+      "categoria":"Finanzas"
+   },
+   {
+      "id":35,
+      "empresa":"FEMSA",
+      "titulo":"Información general",
+      "texto":"Empresa: Fomento Económico Mexicano, S.A.B. de C.V. (FEMSA)\nSector: Consumo frecuente\nIndustria: Comercio minorista, bebidas y logística\nPaís: México\nMoneda: MXN\nUnidad: Miles de pesos\nFuente: Bolsa Mexicana de Valores (BMV) - Trimestre 3, 2026 (Cierre al 2026-09-30)",
+      "categoria":"Finanzas"
+   },
+   {
+      "id":36,
+      "empresa":"FEMSA",
+      "titulo":"Perfil de la empresa",
+      "texto":"FEMSA es una empresa multinacional mexicana que participa en la industria de bebidas a través de Coca-Cola FEMSA, y en el sector comercio y proximidad mediante tiendas OXXO, farmacias y estaciones de servicio.",
+      "categoria":"Finanzas"
+   },
+   {
+      "id":37,
+      "empresa":"FEMSA",
+      "titulo":"Balance general (Activos y Pasivos Circulantes)",
+      "texto":"| Concepto | 2026-09-30 | 2025-12-31 |\n|---|---:|---:|\n| Efectivo y equivalentes de efectivo | 111,063,060 | 107,979,835 |\n| Clientes y otras cuentas por cobrar | 43,550,794 | 48,318,656 |\n| Impuestos por recuperar | 32,069,107 | 30,216,123 |\n| Otros activos financieros | 7,459,377 | 21,162,006 |\n| Inventarios | 66,284,749 | 69,451,626 |\n| Otros activos no financieros | 8,005,234 | 5,987,970 |\n| Total de activos circulantes | 268,432,321 | 283,116,216 |\n| Clientes y otras cuentas por cobrar no circulantes | 3,220,957 | 5,750,781 |\n| Impuestos por recuperar no circulantes | 3,787,237 | 2,016,716 |\n| Otros activos financieros no circulantes | 31,680,386 | 7,702,799 |\n| Inversiones en subsidiarias, negocios conjuntos y asociadas | 11,003,699 | 25,725,932 |\n| Propiedades, planta y equipo | 199,935,723 | 189,672,122 |\n| Activos por derechos de uso | 102,204,870 | 99,542,984 |\n| Crédito mercantil | 46,326,220 | 46,102,258 |\n| Activos intangibles distintos al crédito mercantil | 100,700,012 | 99,403,773 |\n| Activos por impuestos diferidos | 36,927,462 | 31,013,760 |\n| Otros activos no financieros no circulantes | 5,276,327 | 5,830,149 |\n| Total de activos no circulantes | 541,062,893 | 512,761,274 |\n| Total de activos | 809,495,214 | 795,877,490 |\n| Proveedores y otras cuentas por pagar a corto plazo | 131,495,546 | 123,600,566 |\n| Impuestos por pagar a corto plazo | 21,841,882 | 18,065,303 |\n| Otros pasivos financieros a corto plazo | 62,646,437 | 53,159,633 |\n| Pasivos por arrendamientos a corto plazo | 17,192,890 | 15,188,286 |\n| Total de pasivos circulantes | 233,176,755 | 210,013,788 |",
+      "categoria":"Finanzas"
+   },
+   {
+      "id":38,
+      "empresa":"GAMX",
+      "titulo":"Información general",
+      "texto":"Empresa: América Móvil, S.A.B. de C.V. (AMX)\nSector: Servicios de comunicación\nIndustria: Telecomunicaciones inalámbricas y fijas\nPaís: México\nMoneda: MXN (con columna comparativa en USD para 2025)\nUnidad: Millones de pesos mexicanos (salvo datos por acción y número de acciones)\nFuente: Informe Anual América Móvil - Años terminados el 31 de diciembre de 2023, 2024 y 2025",
+      "categoria":"Finanzas"
+   },
+   {
+      "id":39,
+      "empresa":"GAMX",
+      "titulo":"Perfil de la empresa",
+      "texto":"América Móvil es el proveedor líder de servicios integrados de telecomunicaciones en América Latina, ofreciendo telefonía móvil y fija, banda ancha y televisión de paga bajo marcas como Telcel y Claro.",
+      "categoria":"Finanzas"
+   },
+   {
+      "id":40,
+      "empresa":"GAMX",
+      "titulo":"Estado de resultados",
+      "texto":"| Concepto | 2025 (MXN) | 2024 (MXN) | 2023 (MXN) | 2025 (USD) |\n|---|---:|---:|---:|---:|\n| Ingresos de operación | 943,638 | 869,221 | 816,013 | 52,521 |\n| Costos y gastos de operación (excluyendo D&A) | 571,429 | 524,993 | 496,443 | 31,805 |\n| Depreciación y amortización | 180,805 | 164,128 | 151,786 | 10,063 |\n| Utilidad de operación | 191,404 | 180,100 | 167,784 | 10,653 |\n| Utilidad neta del año | 88,117 | 27,591 | 80,790 | 4,904 |\n| Utilidad neta atribuible a participación controlada | 82,819 | 22,902 | 76,111 | 4,609 |\n| Utilidad neta atribuible a participación no controlada | 5,298 | 4,689 | 4,679 | 295 |\n| Utilidad por acción básica y diluida | 1.37 | 0.37 | 1.21 | 0.08 |\n| Dividendos decretados por acción | 0.52 | 0.48 | 0.46 | 0.03 |",
+      "categoria":"Finanzas"
+   },
+   {
+      "id":41,
+      "empresa":"GAMX",
+      "titulo":"Balance general",
+      "texto":"| Concepto | 2025 (MXN) | 2024 (MXN) | 2023 (MXN) | 2025 (USD) |\n|---|---:|---:|---:|---:|\n| Propiedades, planta y equipo, neto | 687,263 | 713,784 | 628,651 | 38,252 |\n| Activos por derechos de uso, neto | 197,544 | 199,460 | 113,568 | 10,995 |\n| Total de los activos | 1,799,616 | 1,793,921 | 1,564,186 | 100,166 |\n| Deuda a corto plazo y porción corriente de deuda a largo plazo | 91,973 | 104,211 | 160,964 | 5,119 |\n| Pasivo relacionado con derechos de uso a corto plazo | 35,867 | 35,437 | 24,375 | 1,996 |\n| Deuda a largo plazo | 432,934 | 463,375 | 339,713 | 24,096 |\n| Pasivo relacionado con derechos de uso a largo plazo | 178,242 | 177,666 | 100,794 | 9,921 |\n| Capital social | 95,354 | 95,357 | 95,362 | 5,307 |\n| Total del capital contable | 427,672 | 432,184 | 421,702 | 23,807 |",
+      "categoria":"Finanzas"
+   },
+   {
+      "id":42,
+      "empresa":"GBM",
+      "titulo":"Información general",
+      "texto":"Empresa: Corporativo GBM, S.A.B. de C.V. (GBM)\nSector: Financiero\nIndustria: Casa de bolsa, gestión de activos y servicios bursátiles\nPaís: México\nMoneda: MXN\nUnidad: Pesos\nFuente: Bolsa Mexicana de Valores (BMV) - Trimestre 3, 2026 (Al 30 de septiembre de 2026 y 2025)",
+      "categoria":"Finanzas"
+   },
+   {
+      "id":43,
+      "empresa":"GBM",
+      "titulo":"Perfil de la empresa",
+      "texto":"Corporativo GBM (Grupo Bursátil Mexicano) es una institución financiera dedicada a la intermediación bursátil, banca de inversión, gestión de fondos de inversión y plataformas digitales de inversión patrimonial.",
+      "categoria":"Finanzas"
+   },
+   {
+      "id":44,
+      "empresa":"GBM",
+      "titulo":"Balance general (Activos y Pasivos)",
+      "texto":"| Concepto | 2026-09-30 | 2025-09-30 |\n|---|---:|---:|\n| Activo Total | 71,950,400,443 | 61,960,669,988 |\n| Efectivo y equivalentes de efectivo | 182,237,101 | 424,448,912 |\n| Inversiones en instrumentos financieros | 58,032,102,243 | 51,681,248,152 |\n| Deudores por reporto | 0 | 1,896 |\n| Cuentas por cobrar (neto) | 10,093,830,451 | 6,037,476,091 |\n| Pagos anticipados y otros activos | 1,008,970,319 | 1,131,385,033 |\n| Propiedades, mobiliario y equipo (neto) | 143,267,439 | 112,869,349 |\n| Activos por derechos de uso (neto) | 93,128,132 | 45,497,517 |\n| Inversiones permanentes (Subsidiarias) | 2,226,105,964 | 2,180,109,185 |\n| Activo por impuestos a la utilidad diferidos | 170,758,794 | 347,633,853 |\n| Pasivo Total | 65,217,345,232 | 55,316,156,588 |\n| Préstamos bancarios y de otros organismos | 3,492,597,229 | 2,959,827,130 |\n| Colaterales vendidos | 1,765,266,778 | 1,640,158,894 |\n| Pasivo por arrendamiento | 92,744,985 | 45,114,372 |\n| Otras cuentas por pagar | 59,866,736,240 | 50,671,056,192 |",
+      "categoria":"Finanzas"
+   },
+   {
+      "id":45,
+      "empresa":"GRUMA",
+      "titulo":"Información general",
+      "texto":"Empresa: Gruma, S.A.B. de C.V. (GRUMA)\nSector: Consumo frecuente\nIndustria: Alimentos (Harina de maíz y tortillas)\nPaís: México\nMoneda: USD\nUnidad: Miles de dólares\nFuente: Bolsa Mexicana de Valores (BMV) - Trimestre 3, 2026 (Cierre al 2026-09-30)",
+      "categoria":"Finanzas"
+   },
+   {
+      "id":46,
+      "empresa":"GRUMA",
+      "titulo":"Perfil de la empresa",
+      "texto":"Gruma es una empresa global líder en la producción de harina de maíz nixtamalizado, tortillas y wraps, con marcas emblemáticas como MASECA y Mission y presencia en América, Europa, Asia y Oceanía.",
+      "categoria":"Finanzas"
+   },
+   {
+      "id":47,
+      "empresa":"GRUMA",
+      "titulo":"Balance general (Activos)",
+      "texto":"| Concepto | 2026-09-30 | 2025-12-31 |\n|---|---:|---:|\n| Efectivo y equivalentes de efectivo | 573,096 | 411,225 |\n| Clientes y otras cuentas por cobrar | 766,966 | 722,994 |\n| Impuestos por recuperar | 159,269 | 51,938 |\n| Otros activos financieros | 29,363 | 19,104 |\n| Inventarios | 1,068,246 | 1,119,616 |\n| Total de activos circulantes | 2,596,940 | 2,324,877 |\n| Clientes y otras cuentas por cobrar no circulantes | 3,528 | 7,830 |\n| Otros activos financieros no circulantes | 9,709 | 9,722 |\n| Propiedades, planta y equipo | 2,082,168 | 2,048,773 |\n| Activos por derechos de uso | 359,547 | 342,494 |\n| Crédito mercantil | 203,860 | 204,206 |\n| Activos intangibles distintos al crédito mercantil | 15,605 | 17,517 |\n| Activos por impuestos diferidos | 101,304 | 90,418 |\n| Otros activos no financieros no circulantes | 11,250 | 9,894 |\n| Total de activos no circulantes | 2,786,971 | 2,730,854 |\n| Total de activos | 5,383,911 | 5,055,731 |",
+      "categoria":"Finanzas"
+   },
+   {
+      "id":48,
+      "empresa":"GrupoMexico",
+      "titulo":"Información general",
+      "texto":"Empresa: Grupo México, S.A.B. de C.V. (GMEXICO)\nSector: Materiales\nIndustria: Minería, transporte ferroviario e infraestructura\nPaís: México\nMoneda: USD\nUnidad: Miles de dólares\nFuente: Bolsa Mexicana de Valores (BMV) - Trimestre 3, 2026 (Cierre al 2026-09-30)",
+      "categoria":"Finanzas"
+   },
+   {
+      "id":49,
+      "empresa":"GrupoMexico",
+      "titulo":"Perfil de la empresa",
+      "texto":"Grupo México es uno de los principales productores de cobre a nivel mundial y opera importantes divisiones de transporte ferroviario de carga e infraestructura en México, Estados Unidos y Perú.",
+      "categoria":"Finanzas"
+   },
+   {
+      "id":50,
+      "empresa":"GrupoMexico",
+      "titulo":"Balance general (Activos)",
+      "texto":"| Concepto | 2026-09-30 | 2025-12-31 |\n|---|---:|---:|\n| Efectivo y equivalentes de efectivo | 9,134,072 | 9,205,857 |\n| Clientes y otras cuentas por cobrar | 4,011,410 | 3,629,023 |\n| Impuestos por recuperar | 493,012 | 549,012 |\n| Otros activos financieros | 4,670,730 | 992,839 |\n| Inventarios | 1,666,174 | 1,455,816 |\n| Total de activos circulantes | 19,975,398 | 15,832,547 |\n| Clientes y otras cuentas por cobrar no circulantes | 467,006 | 539,364 |\n| Inventarios no circulantes | 1,050,727 | 1,116,793 |\n| Inversiones en subsidiarias, negocios conjuntos y asociadas | 621,081 | 266,563 |\n| Propiedades, planta y equipo | 21,114,070 | 18,531,975 |\n| Propiedades de inversión | 653,116 | 653,307 |\n| Activos por derechos de uso | 753,834 | 853,505 |\n| Crédito mercantil | 5,249,320 | 3,591,243 |\n| Activos intangibles distintos al crédito mercantil | 80,866 | 84,512 |\n| Activos por impuestos diferidos | 709,115 | 646,029 |\n| Otros activos no financieros no circulantes | 114 | 0 |\n| Total de activos no circulantes | 30,699,249 | 26,283,291 |\n| Total de activos | 50,674,647 | 42,115,838 |",
+      "categoria":"Finanzas"
+   },
+   {
+      "id":51,
+      "empresa":"Liverpool",
+      "titulo":"Información general",
+      "texto":"Empresa: El Puerto de Liverpool, S.A.B. de C.V. (LIVEPOL)\nSector: Consumo discrecional\nIndustria: Tiendas departamentales, comercio electrónico y crédito al consumo\nPaís: México\nMoneda: MXN\nUnidad: Miles de pesos\nFuente: Bolsa Mexicana de Valores (BMV) - Trimestre 3, 2026 (Cierre al 2026-09-30)",
+      "categoria":"Finanzas"
+   },
+   {
+      "id":52,
+      "empresa":"Liverpool",
+      "titulo":"Perfil de la empresa",
+      "texto":"El Puerto de Liverpool es la cadena de tiendas departamentales líder en México, operando bajo los formatos Liverpool y Suburbia, además de contar con una importante división inmobiliaria de centros comerciales y negocio de tarjetas de crédito.",
+      "categoria":"Finanzas"
+   },
+   {
+      "id":53,
+      "empresa":"Liverpool",
+      "titulo":"Balance general (Activos)",
+      "texto":"| Concepto | 2026-09-30 | 2025-12-31 |\n|---|---:|---:|\n| Efectivo y equivalentes de efectivo | 21,025,418 | 25,265,098 |\n| Clientes y otras cuentas por cobrar | 54,724,547 | 63,614,232 |\n| Impuestos por recuperar | 1,777,948 | 1,037,064 |\n| Otros activos financieros | 242,278 | 803,368 |\n| Inventarios | 46,219,064 | 37,250,159 |\n| Otros activos no financieros | 1,467,191 | 2,279,754 |\n| Total de activos circulantes | 125,456,446 | 130,249,675 |\n| Clientes y otras cuentas por cobrar no circulantes | 15,811,256 | 15,554,688 |\n| Inversiones en subsidiarias, negocios conjuntos y asociadas | 31,509,132 | 32,921,149 |\n| Propiedades, planta y equipo | 67,546,367 | 67,291,876 |\n| Propiedades de inversión | 29,992,294 | 26,664,479 |\n| Activos por derechos de uso | 12,450,502 | 12,930,894 |\n| Crédito mercantil | 7,481,553 | 7,481,553 |\n| Activos intangibles distintos al crédito mercantil | 9,607,494 | 9,622,288 |\n| Activos por impuestos diferidos | 10,264,334 | 10,019,099 |\n| Total de activos no circulantes | 184,662,932 | 182,486,026 |\n| Total de activos | 310,119,378 | 312,735,701 |",
+      "categoria":"Finanzas"
+   },
+   {
+      "id":54,
+      "empresa":"SociedadGeneral",
+      "titulo":"Información general",
+      "texto":"Empresa: Société Générale de México, S.A. (SGMEX)\nSector: Financiero\nIndustria: Banca corporativa y servicios financieros\nPaís: México\nMoneda: MXN\nUnidad: Miles de pesos\nFuente: Bolsa Mexicana de Valores (BMV) - Trimestre 3, 2024 (Cierre al 2024-09-30, No Consolidado)",
+      "categoria":"Finanzas"
+   },
+   {
+      "id":55,
+      "empresa":"SociedadGeneral",
+      "titulo":"Perfil de la empresa",
+      "texto":"Société Générale de México es la filial mexicana del grupo financiero europeo Société Générale, enfocada en banca corporativa y de inversión, financiamiento estructurado y mercados de capitales.",
+      "categoria":"Finanzas"
+   },
+   {
+      "id":56,
+      "empresa":"SociedadGeneral",
+      "titulo":"Balance general (Activos)",
+      "texto":"| Concepto | 2024-09-30 | 2023-12-31 |\n|---|---:|---:|\n| Efectivo y equivalentes de efectivo | 18,948 | 15,717 |\n| Clientes y otras cuentas por cobrar | 96,652 | 99,398 |\n| Impuestos por recuperar | 1,611 | 2,495 |\n| Total de activos circulantes | 117,211 | 117,610 |\n| Clientes y otras cuentas por cobrar no circulantes | 51 | 164 |\n| Total de activos no circulantes | 51 | 164 |\n| Total de activos | 117,262 | 117,774 |",
+      "categoria":"Finanzas"
+   },
+   {
+      "id":57,
+      "empresa":"Televisa",
+      "titulo":"Información general",
+      "texto":"Empresa: Grupo Televisa, S.A.B. (TLEVISA)\nSector: Servicios de comunicación\nIndustria: Telecomunicaciones, televisión por cable y satelital\nPaís: México\nMoneda: MXN\nUnidad: Miles de pesos\nFuente: Bolsa Mexicana de Valores (BMV) - Trimestre 3, 2026 (Cierre al 2026-09-30)",
+      "categoria":"Finanzas"
+   },
+   {
+      "id":58,
+      "empresa":"Televisa",
+      "titulo":"Perfil de la empresa",
+      "texto":"Grupo Televisa es una corporación mexicana líder en telecomunicaciones que opera servicios de internet de banda ancha, televisión de paga y telefonía a través de izzi y Sky, además de mantener una participación relevante en TelevisaUnivision.",
+      "categoria":"Finanzas"
+   },
+   {
+      "id":59,
+      "empresa":"Televisa",
+      "titulo":"Balance general (Activos)",
+      "texto":"| Concepto | 2026-09-30 | 2025-12-31 |\n|---|---:|---:|\n| Efectivo y equivalentes de efectivo | 31,020,310 | 27,607,244 |\n| Clientes y otras cuentas por cobrar | 14,484,553 | 12,113,254 |\n| Impuestos por recuperar | 6,375,799 | 6,135,537 |\n| Otros activos financieros | 11,345,158 | 11,397,798 |\n| Inventarios | 627,997 | 584,878 |\n| Otros activos no financieros | 2,160,687 | 2,377,543 |\n| Total de activos circulantes | 66,014,504 | 60,216,254 |\n| Clientes y otras cuentas por cobrar no circulantes | 0 | 3,024 |\n| Otros activos financieros no circulantes | 3,478,836 | 3,425,359 |\n| Inversiones en subsidiarias, negocios conjuntos y asociadas | 43,590,267 | 41,900,090 |\n| Propiedades, planta y equipo | 58,758,157 | 60,698,200 |\n| Propiedades de inversión | 2,563,311 | 2,624,274 |\n| Activos por derechos de uso | 6,301,418 | 4,184,501 |\n| Crédito mercantil | 13,454,998 | 13,454,998 |\n| Activos intangibles distintos al crédito mercantil | 24,921,799 | 24,913,435 |\n| Activos por impuestos diferidos | 14,654,778 | 14,083,042 |\n| Otros activos no financieros no circulantes | 2,951,669 | 2,914,848 |\n| Total de activos no circulantes | 170,675,233 | 168,201,771 |\n| Total de activos | 236,689,737 | 228,418,025 |",
+      "categoria":"Finanzas"
+   },
+   {
+      "id":60,
+      "empresa":"Walmart",
+      "titulo":"Información general",
+      "texto":"Empresa: Wal-Mart de México, S.A.B. de C.V. (WALMEX)\nSector: Consumo frecuente\nIndustria: Comercio minorista y autoservicio\nPaís: México\nMoneda: MXN\nUnidad: Miles de pesos (excepto datos por acción)\nFuente: Bolsa Mexicana de Valores (BMV) - Reporte Anual Anexo N, Ejercicio 2025",
+      "categoria":"Finanzas"
+   },
+   {
+      "id":61,
+      "empresa":"Walmart",
+      "titulo":"Perfil de la empresa",
+      "texto":"Wal-Mart de México es la cadena de tiendas de autoservicio, clubes de precios y tiendas de descuento líder en México y Centroamérica, operando formatos como Bodega Aurrera, Walmart, Sam's Club y Walmart Express.",
+      "categoria":"Finanzas"
+   },
+   {
+      "id":62,
+      "empresa":"Walmart",
+      "titulo":"Información financiera seleccionada",
+      "texto":"| Concepto | 2025-12-31 | 2024-12-31 | 2023-12-31 |\n|---|---:|---:|---:|\n| Ingresos | 1,011,598 | 958,507 | 886,500* |\n| Utilidad (pérdida) bruta | 245,198 | 231,473 | 210,500* |\n| Utilidad (pérdida) de operación | 78,494 | 77,359 | 73,200* |\n| Utilidad (pérdida) neta | 49,891 | 53,827 | 51,500* |\n| Utilidad (pérdida) por acción básica | 2.87 | 3.09 | 2.95* |\n| Adquisición de propiedades y equipo | 38,982 | 34,764 | 28,700* |\n| Depreciación y amortización operativa | 24,953 | 22,639 | 20,500* |\n| Total de activos | 495,273 | 493,893 | 436,500* |\n| Total de pasivos de largo plazo | 89,976 | 90,224 | 81,200* |\n| Total de Capital contable | 235,580 | 232,875 | 199,000* |",
       "categoria":"Finanzas"
    }
 ]
